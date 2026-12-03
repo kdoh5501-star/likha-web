@@ -67,6 +67,7 @@
     const shorts = SV.filter(s => s.cat === "shorts" || s.cat === "ai").slice(0, 4);
     const design = SV.filter(s => s.cat === "thumb" || s.cat === "motion").slice(0, 4);
     const slides = [
+      { cls: "", eye: "CREATOR 모집 · LAUNCH EVENT", h: "크리에이터를 모집합니다<br>런칭 2개월 수수료 0%", p: "Now hiring Filipino video editors & designers. 0% platform fee for the first 2 months after launch.", btn: ["이벤트 자세히 보기", "#notice-creator-zero-fee"], art: 1 },
       { cls: "", eye: "LIKHA 영상 편집 마켓", h: "한국 PM이 검수하는<br>영상 편집, 더 저렴하게", p: "필리핀 코어 크리에이터가 편집하고 한국 PM이 납품 전에 한 번 더 확인합니다. 숏폼부터 롱폼, 썸네일까지 한 곳에서.", btn: ["서비스 둘러보기", "#category-shorts"], art: 1 },
       { cls: "t2", eye: "NEW · 숏폼 패키지", h: "릴스 10편, 같은 톤으로<br>한 번에 제작", p: "한 크리에이터가 전담해서 채널 톤이 흔들리지 않습니다. 쇼핑몰·병원·학원 채널에 맞춘 묶음 상품.", btn: ["패키지 보기", "#service-12"], art: 2 },
       { cls: "t3", eye: "맞춤 견적", h: "원하는 작업을 올리면<br>크리에이터가 제안합니다", p: "월 물량, 납기, 레퍼런스만 적어 주세요. 보통 2시간 안에 가격과 일정 제안이 도착합니다.", btn: ["맞춤 견적 요청", "#request"], art: 3 }
@@ -330,7 +331,7 @@
   function vApply() {
     return `<div class="wrap">
       <div class="apply-hero"><div><span class="eyebrow" style="color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px">FOR CREATORS</span><h1>Edit for Korean brands.<br>Get paid per project.</h1><p>LIKHA connects Filipino video editors and designers with Korean YouTube channels, clinics, and e-commerce brands. A Korean PM reviews every delivery, so you learn Korean-style editing fast.</p><div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn btn-accent btn-lg" href="#apply-form" data-jump="apply-form">Apply now</a><a class="btn btn-line btn-lg" href="#category-all">See services</a></div></div>
-        <div class="benefits"><div><b>Steady orders from Korea</b><span>Not one-off gigs: monthly volume from channels that post every day.</span></div><div><b>Korean PM feedback</b><span>A Korean PM reviews every delivery, so you learn Korean-style editing on real jobs.</span></div><div><b>PHP payouts via GCash or bank</b><span>Per project, on a fixed schedule. No application fees, ever.</span></div></div></div>
+        <a class="notice ok" href="#notice-creator-zero-fee" style="margin:18px 0 6px;text-decoration:none;color:inherit">${icon(I.check, 18)}<span><b>Launch event: 0% platform fee for 2 months.</b> Join by Feb 2, 2027 and keep your full project fee. See details →</span></a><div class="benefits"><div><b>Steady orders from Korea</b><span>Not one-off gigs: monthly volume from channels that post every day.</span></div><div><b>Korean PM feedback</b><span>A Korean PM reviews every delivery, so you learn Korean-style editing on real jobs.</span></div><div><b>PHP payouts via GCash or bank</b><span>Per project, on a fixed schedule. No application fees, ever.</span></div></div></div>
       <div class="panel" id="apply-form" style="max-width:720px;margin:24px auto 60px;scroll-margin-top:100px"><h2>Application</h2>
         <form id="applyForm" novalidate style="display:flex;flex-direction:column;gap:14px">
           <div class="two"><div class="field"><label for="ap-name">Full name</label><input type="text" id="ap-name"></div><div class="field"><label for="ap-email">Email</label><input type="email" id="ap-email"></div></div>
@@ -374,6 +375,22 @@
         <h2>개인정보 보호책임자</h2><p>이철우 · yko0107@gmail.com</p>`]
     }[k];
     return `<div class="wrap legal"><h1>${T2[0]}</h1><p class="draft">초안입니다. 게시 전에 법률 검토가 필요합니다. 시행일: <span class="ph">[시행일]</span></p>${T2[1]}</div>`;
+  }
+  function noticeBody(lines) {
+    let out = "", list = [];
+    const flush = () => { if (list.length) { out += `<ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`; list = []; } };
+    lines.forEach(l => { if (l.startsWith("- ")) list.push(l.slice(2)); else { flush(); out += l.startsWith("## ") ? `<h2>${esc(l.slice(3))}</h2>` : `<p>${esc(l)}</p>`; } });
+    flush(); return out;
+  }
+  function vNotices() {
+    const N = window.LIKHA_NOTICES || [], list = [...N.filter(n => n.pin), ...N.filter(n => !n.pin)];
+    return `<div class="wrap legal"><h1>공지사항</h1><div class="nlist">${list.length ? list.map(n => `<a class="nrow" href="#notice-${n.id}"><span class="ntag${n.pin ? " pin" : ""}">${esc(n.tag)}</span><b>${esc(n.title)}</b><span class="num muted">${n.date.replace(/-/g, ".")}</span></a>`).join("") : `<p class="muted">등록된 공지가 없습니다.</p>`}</div></div>`;
+  }
+  function vNotice(id) {
+    const n = (window.LIKHA_NOTICES || []).find(x => x.id === id);
+    if (!n) return vNotices();
+    return `<div class="wrap legal"><a class="link" href="#notice">← 공지사항 목록</a><div class="nhead"><span class="ntag${n.pin ? " pin" : ""}">${esc(n.tag)}</span><h1>${esc(n.title)}</h1><span class="num muted">${n.date.replace(/-/g, ".")}</span></div>
+      <div class="nbody">${noticeBody(n.body)}</div>${n.cta ? `<a class="btn btn-accent btn-lg" style="margin-top:24px" href="${n.cta[1]}">${esc(n.cta[0])}</a>` : ""}</div>`;
   }
   function vFaq() {
     const Q = [["주문하면 누가 작업하나요?", "LIKHA 테스트를 통과한 필리핀 코어팀 크리에이터가 작업하고, 한국 PM이 납품 전에 검수합니다. 크리에이터 프로필에서 경력과 작업 분야를 볼 수 있어요."],
@@ -440,6 +457,8 @@
     else if (h === "apply") html = vApply();
     else if (h === "seller") { location.replace("creator.html#dash"); return; }
     else if (h === "faq") { view = "legal"; html = vFaq(); }
+    else if (h === "notice") { view = "legal"; html = vNotices(); }
+    else if (h.startsWith("notice-")) { view = "legal"; html = vNotice(h.slice(7)); }
     else if (h === "enterprise") html = vEnterprise();
     else if (["terms", "refund", "privacy"].includes(h)) { view = "legal"; html = vLegal(h); }
     else { view = "404"; html = vNotFound(); }
