@@ -83,16 +83,18 @@
     profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
     academy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
     settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    svc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>',
     file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
     back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
   };
 
   /* ---------- chrome ---------- */
-  const NAV = [["dash", "nav_dash", I.dash], ["board", "nav_board", I.board], ["tasks", "nav_tasks", I.tasks], ["msgs", "nav_msgs", I.msgs], ["earn", "nav_earn", I.earn], ["profile", "nav_profile", I.profile], ["academy", "nav_academy", I.academy], ["settings", "nav_settings", I.settings]];
+  const NAV = [["dash", "nav_dash", I.dash], ["board", "nav_board", I.board], ["tasks", "nav_tasks", I.tasks], ["msgs", "nav_msgs", I.msgs], ["earn", "nav_earn", I.earn], ["services", "nav_services", I.svc], ["profile", "nav_profile", I.profile], ["academy", "nav_academy", I.academy], ["settings", "nav_settings", I.settings]];
   function renderChrome() {
     const cur = (location.hash.slice(1) || "dash").split("/")[0];
     const counts = { board: st.tasks.filter((x) => x.status === "offer").length, msgs: unreadMsgs(), tasks: st.tasks.filter((x) => x.status === "revision").length };
     const on = (k) => (k === cur || (k === "tasks" && cur === "task") ? " on" : "");
+    if (window.LIKHA_CS && st._svcBadge) counts.services = st._svcBadge;
     const nxt = nextLvl(), prog = nxt ? Math.min(100, Math.round(st.profile.deliveries / nxt.need * 100)) : 100;
     $("#side").innerHTML = NAV.map(([k, lk, ic]) => `<a href="#${k}" class="${on(k)}">${ic}${t(lk)}${counts[k] ? `<span class="n">${counts[k]}</span>` : ""}</a>`).join("") +
       (LIVE && !DB.auth.user ? "" : `<div class="card-lv"><span>${t("level")}</span><b>Lv.${st.profile.level} · +${lvl().bonus}%</b>${nxt ? `<span>${t("level_progress")}: ${st.profile.deliveries}/${nxt.need} ${t("deliveries")}</span><div class="bar"><i style="width:${prog}%"></i></div>` : ""}</div>`) +
@@ -305,8 +307,9 @@
     let html;
     if (v === "board") html = vBoard(a); else if (v === "tasks") html = vTasks(a); else if (v === "task") html = vTask(a);
     else if (v === "msgs") html = vMsgs(a); else if (v === "earn") html = vEarn(); else if (v === "profile") html = vProfile();
+    else if (v === "services" && window.LIKHA_CS) html = window.LIKHA_CS.view(a, render);
     else if (v === "academy") html = vAcademy(); else if (v === "settings") html = vSettings(); else html = vDash();
-    $("#main").innerHTML = html; renderChrome();
+    $("#main").innerHTML = html; renderChrome(); if (v === "services" && window.LIKHA_CS) window.LIKHA_CS.after();
     const b = $("#mbody"); if (b) b.scrollTop = b.scrollHeight;
     if (!(v === "msgs" && a)) window.scrollTo(0, 0);
   }

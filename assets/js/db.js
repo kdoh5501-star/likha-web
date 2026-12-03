@@ -138,9 +138,26 @@
     async url(bucket, path) { const { data } = await sb.storage.from(bucket).createSignedUrl(path, 3600); return data && data.signedUrl; }
   };
 
+  /* ---------- service catalog: creator submissions → staff approval → services ---------- */
+  const services = {
+    async mySubs() { const { data, error } = await sb.from("service_submissions").select("*").eq("creator_id", _profile.id).order("created_at", { ascending: false }); if (error) throw error; return data || []; },
+    async submit(row) { const { data, error } = await sb.from("service_submissions").insert({ ...row, creator_id: _profile.id, status: "pending" }).select().single(); if (error) throw error; return data; },
+    async updateSub(id, patch) { const { data, error } = await sb.from("service_submissions").update(patch).eq("id", id).select().single(); if (error) throw error; return data; },
+    async uploadImage(file) {
+      const path = `${_profile.id}/${Date.now()}_${file.name.replace(/[^\w.\-]+/g, "_")}`;
+      const { error } = await sb.storage.from("service-media").upload(path, file, { upsert: false, contentType: file.type }); if (error) throw error;
+      return sb.storage.from("service-media").getPublicUrl(path).data.publicUrl;
+    },
+    /* staff */
+    async subs() { const { data, error } = await sb.from("service_submissions").select("*, creator:profiles!service_submissions_creator_id_fkey(name,email,level,city,tools)").order("created_at", { ascending: false }); if (error) throw error; return data || []; },
+    async all() { const { data, error } = await sb.from("services").select("*").order("created_at", { ascending: false }); if (error) throw error; return data || []; },
+    async save(row) { const q = row.id ? sb.from("services").update(row).eq("id", row.id) : sb.from("services").insert(row); const { data, error } = await q.select().single(); if (error) throw error; return data; },
+    async setActive(id, active) { const { error } = await sb.from("services").update({ active }).eq("id", id); if (error) throw error; }
+  };
+
   const payouts = {
     async mine() { const { data } = await sb.from("payouts").select("*").eq("creator_id", _profile.id).order("period_end", { ascending: false }); return data || []; }
   };
 
-  window.DB = { live, ready, auth, orders, tasks, threads, notifs, files, payouts, get sb() { return sb; } };
+  window.DB = { live, ready, auth, orders, tasks, threads, notifs, files, payouts, services, get sb() { return sb; } };
 })();

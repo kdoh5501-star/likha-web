@@ -19,7 +19,7 @@
     st.me = { id: "pm-demo", name: "PM (데모)", role: "pm" };
     st.creators = [{ id: "c1", name: "Maria Santos", level: 2, skills: ["short", "thumb", "sub"], tools: ["CapCut", "Premiere Pro"], capacity: 25, deliveries: 68, first_pass: 91, ontime: 97, city: "Las Piñas" }, { id: "c2", name: "Jex Mitchell", level: 1, skills: ["short", "motion"], tools: ["Premiere Pro", "After Effects"], capacity: 15, deliveries: 4, first_pass: 100, ontime: 100, city: "Cebu" }, { id: "c3", name: "Sean Edward", level: 1, skills: ["short", "ai"], tools: ["Premiere Pro", "DaVinci"], capacity: 20, deliveries: 0, first_pass: 0, ontime: 0, city: "Manila" }];
     const mk = (i, sid, pk, status, ago, name, co) => { const s = svc(sid); const p = s.pk[pk]; return { id: "o" + i, order_no: "LK-2611-10" + (40 + i), service_id: sid, package_code: p.n, qty: 1, options: [], amount: p.price, status, created_at: new Date(now - ago).toISOString(), due_at: new Date(now - ago + p.days * DAY).toISOString(), client: { name, company: co, email: "client" + i + "@example.com" }, requirements: status === "paid" ? null : { text: "채널 톤은 밝고 빠르게. 자막은 노란 강조. 레퍼런스 링크: https://youtube.com/shorts/…", files: [{ name: "raw_1105.mp4", size: 812000000 }] }, payment: { method: "카드", receiptUrl: "#" } }; };
-    st.orders = [mk(1, 1, 1, "paid", 2 * H, "박**", "강남 피부과"), mk(2, 3, 0, "req", 9 * H, "이**", "절세연구소"), mk(3, 2, 2, "work", 2 * DAY, "최**", "스킨케어 쇼핑몰"), mk(4, 1, 0, "review", 3 * DAY, "김**", "부산 피트니스"), mk(5, 5, 1, "delivered", 5 * DAY, "정**", "대구 영어학원"), mk(6, 1, 0, "done", 9 * DAY, "박**", "강남 피부과")];
+    st.orders = !D.SV.length ? [] : [mk(1, 1, 1, "paid", 2 * H, "박**", "강남 피부과"), mk(2, 3, 0, "req", 9 * H, "이**", "절세연구소"), mk(3, 2, 2, "work", 2 * DAY, "최**", "스킨케어 쇼핑몰"), mk(4, 1, 0, "review", 3 * DAY, "김**", "부산 피트니스"), mk(5, 5, 1, "delivered", 5 * DAY, "정**", "대구 영어학원"), mk(6, 1, 0, "done", 9 * DAY, "박**", "강남 피부과")];
     st.tasks = S.TASKS.map((t) => ({ id: t.id, task_no: t.id, order_id: t.status === "review" ? "o4" : t.status === "work" ? "o3" : "o6", creator_id: t.status === "open" ? null : "c1", creator: t.status === "open" ? null : { name: "Maria Santos", level: 2 }, type: t.type, status: t.status, client_alias: t.client, brief: t.brief, files: t.files, refs: t.refs, fee_php: t.base || S.TYPES[t.type].fee, bonus_php: t.bonus || 0, min_level: t.minLevel || 1, max_rev: S.TYPES[t.type].maxRev, rev: t.rev || 0, due_at: new Date(t.due).toISOString(), deliverable: t.link ? { link: t.link } : null, rev_notes: t.revNotes, created_at: new Date(now - DAY).toISOString() }));
     st.notifs = [{ id: 1, kind: "nt_new_order", vars: { no: "LK-2611-1041" }, link: "#order/o1", read: false, created_at: new Date(now - 2 * H).toISOString() }, { id: 2, kind: "nt_review", vars: { no: "T-2611-0377" }, link: "#task/T-2611-0377", read: false, created_at: new Date(now - 5 * H).toISOString() }];
   }
@@ -28,14 +28,14 @@
     const [o, t, c, n, py] = await Promise.all([DB.orders.all(), DB.tasks.all(), DB.tasks.creators(), DB.notifs.list(), DB.sb.from("payouts").select("*, creator:profiles!payouts_creator_id_fkey(name, payout_method, payout_account)").order("created_at", { ascending: false }).then((r) => r.data || [])]);
     st.orders = o; st.tasks = t; st.creators = c; st.notifs = n; st.payouts = py; st.quotes = (await DB.sb.from("quote_requests").select("*").order("created_at", { ascending: false }).limit(100)).data || [];
   }
-  const NT = { nt_new_order: (v) => "새 주문 " + v.no, nt_review: (v) => "검수 요청 " + v.no, nt_msg: (v) => "메시지: " + v.t, nt_paid: (v) => "결제 " + v.no, nt_claimed: (v) => "크리에이터가 작업 수락 " + v.no, nt_req: (v) => "고객 요구사항 제출 " + v.no, nt_client_rev: (v) => "고객 수정 요청 " + v.no, nt_confirmed: (v) => "고객 구매 확정 " + v.no, nt_failed: (v) => "결제 실패 " + v.no, nt_quote: (v) => "새 견적 요청: " + v.t, nt_expired: (v) => `제안 ${v.n}건이 12시간 만료 → 오픈 보드로`, nt_payout_day: (v) => `정산일: ${v.n}건 ₱${Number(v.a).toLocaleString()} 지급 생성 필요` };
+  const NT = { nt_svc_new: (v) => "서비스 등록 신청: " + v.t, nt_new_order: (v) => "새 주문 " + v.no, nt_review: (v) => "검수 요청 " + v.no, nt_msg: (v) => "메시지: " + v.t, nt_paid: (v) => "결제 " + v.no, nt_claimed: (v) => "크리에이터가 작업 수락 " + v.no, nt_req: (v) => "고객 요구사항 제출 " + v.no, nt_client_rev: (v) => "고객 수정 요청 " + v.no, nt_confirmed: (v) => "고객 구매 확정 " + v.no, nt_failed: (v) => "결제 실패 " + v.no, nt_quote: (v) => "새 견적 요청: " + v.t, nt_expired: (v) => `제안 ${v.n}건이 12시간 만료 → 오픈 보드로`, nt_payout_day: (v) => `정산일: ${v.n}건 ₱${Number(v.a).toLocaleString()} 지급 생성 필요` };
 
   /* ---------- chrome ---------- */
-  const NAV = [["orders", "주문"], ["quotes", "견적 요청"], ["tasks", "작업"], ["creators", "크리에이터"], ["payouts", "정산"], ["msgs", "메시지"]];
+  const NAV = [["orders", "주문"], ["services", "서비스 심사"], ["quotes", "견적 요청"], ["tasks", "작업"], ["creators", "크리에이터"], ["payouts", "정산"], ["msgs", "메시지"]];
   function chrome() {
     const cur = (location.hash.slice(1) || "orders").split("/")[0];
     const on = (k) => (k === cur || (k === "orders" && cur === "order") || (k === "tasks" && cur === "task") ? " on" : "");
-    const cnt = { orders: st.orders.filter((o) => ["paid", "req"].includes(o.status)).length, tasks: st.tasks.filter((t) => t.status === "review").length, quotes: (st.quotes || []).filter((q) => q.status === "new").length };
+    const cnt = { orders: st.orders.filter((o) => ["paid", "req"].includes(o.status)).length, tasks: st.tasks.filter((t) => t.status === "review").length, quotes: (st.quotes || []).filter((q) => q.status === "new").length, services: window.LIKHA_AS ? window.LIKHA_AS.pending() : 0 };
     const item = ([k, l]) => `<a href="#${k}" class="${on(k)}">${l}${cnt[k] ? `<span class="n">${cnt[k]}</span>` : ""}</a>`; const items = NAV.map(item).join("");
     $("#side").innerHTML = items + `<div class="sec" style="margin-top:14px">LIKHA</div><a href="index.html">고객 사이트</a><a href="creator.html">크리에이터 센터</a>`;
     $("#tab").innerHTML = NAV.filter(([k]) => k !== "quotes").map(item).join("");
@@ -144,7 +144,7 @@
   /* ---------- router ---------- */
   function render() {
     const parts = (location.hash.slice(1) || "orders").split("/"), v = parts[0], a = parts.slice(1).join("/");
-    let html = v === "order" ? vOrder(a) : v === "tasks" ? vTasks(a) : v === "task" ? vTask(a) : v === "creators" ? vCreators() : v === "payouts" ? vPayouts() : v === "quotes" ? vQuotes() : v === "msgs" ? vMsgs(a) : vOrders(a);
+    let html = v === "services" && window.LIKHA_AS ? window.LIKHA_AS.view(a, render) : v === "order" ? vOrder(a) : v === "tasks" ? vTasks(a) : v === "task" ? vTask(a) : v === "creators" ? vCreators() : v === "payouts" ? vPayouts() : v === "quotes" ? vQuotes() : v === "msgs" ? vMsgs(a) : vOrders(a);
     $("#main").innerHTML = html; chrome(); window.scrollTo(0, 0);
     if (v === "msgs" && LIVE) mountMsgs(a);
   }
@@ -198,7 +198,7 @@
 
   if (LIVE) {
     DB.ready.then(() => {
-      const boot = async (p) => { if (!p) return gate("PM 계정으로 로그인하세요."); if (!["pm", "admin"].includes(p.role)) return gate("이 계정은 PM 권한이 없습니다. (" + (p.email || "") + ") Supabase에서 role을 pm으로 바꿔주세요."); st.me = p; await load(); render(); DB.notifs.subscribe((n) => { st.notifs.unshift(n); chrome(); load().then(render); }); };
+      const boot = async (p) => { if (!p) return gate("PM 계정으로 로그인하세요."); if (!["pm", "admin"].includes(p.role)) return gate("이 계정은 PM 권한이 없습니다. (" + (p.email || "") + ") Supabase에서 role을 pm으로 바꿔주세요."); st.me = p; await Promise.all([load(), window.LIKHA_AS ? window.LIKHA_AS.load() : null]); render(); DB.notifs.subscribe((n) => { st.notifs.unshift(n); chrome(); Promise.all([load(), n.kind && n.kind.startsWith("nt_svc") && window.LIKHA_AS ? window.LIKHA_AS.load() : null]).then(render); }); };
       DB.auth.onChange((p, ev) => { if (ev === "SIGNED_OUT") location.reload(); else boot(p); }); boot(DB.auth.user);
     });
   } else { load(); render(); }
