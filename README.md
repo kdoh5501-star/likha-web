@@ -19,6 +19,7 @@
 | `#apply` | 크리에이터 등록 (EN) | 혜택 소개 + 지원 폼 |
 | `#seller` | 크리에이터 센터 (EN) | 주문 현황 지표·테이블 (판매가 비노출) |
 | `#terms` `#refund` `#privacy` | 약관 | 초안 (법률 검토 필요) |
+| `guide.html` | 크리에이터 가이드 (EN) | 작업 중인 PD용 영상 강의 9개 모듈, QC 체크리스트, 메시지 템플릿, FAQ. Creator Center Academy 탭과 진행도 공유 |
 
 판매 주체는 LIKHA(통신판매업)이며 크리에이터는 내부 작업자로 설계했습니다. 중개(에스크로) 구조는 3단계 플랫폼 전환 시 적용.
 
@@ -34,6 +35,9 @@ assets/js/images.js   서비스 썸네일·포트폴리오·배너 이미지 경
 assets/js/thumbs.js   이미지가 없을 때 쓰는 SVG 대체 썸네일
 assets/js/payment.js  토스페이먼츠 결제위젯 v2 연동 (+ SDK 미로드 시 모의 위젯)
 assets/js/app.js      라우터·화면·주문 흐름
+guide.html            크리에이터 가이드 페이지
+assets/js/guide-content.js  가이드 본문 (window.GUIDE). 모듈 youtube 값에 영상 ID를 넣으면 유튜브로 재생
+assets/guide/lessons/ 강의 영상(mp4)·포스터(jpg)
 api/confirm.js        결제 승인 서버리스 함수 (Vercel) — 시크릿 키 사용
 ```
 

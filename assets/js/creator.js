@@ -271,10 +271,14 @@
 
   /* ---------- academy ---------- */
   function vAcademy() {
-    const tot = S.ACADEMY.reduce((a, m) => a + m.lessons.length, 0), doneN = S.ACADEMY.reduce((a, m) => a + st.academy[m.id].filter(Boolean).length, 0);
-    return `<div class="ph"><div><h1>${t("ac_title")}</h1><p>${t("ac_sub")}</p></div><div class="kpi" style="min-width:180px"><span>${t("ac_progress")}</span><b>${Math.round(doneN / tot * 100)}%</b></div></div>
-      <div class="g2"><div>${S.ACADEMY.map((m) => { const d = st.academy[m.id], n = d.filter(Boolean).length; return `<div class="mod" data-mod="${m.id}"><h3>${t(m.key)}<span class="sm muted">${n}/${m.lessons.length}${n === m.lessons.length ? " · " + t("ac_done") : ""}</span></h3><div class="prog"><i style="width:${n / m.lessons.length * 100}%"></i></div><ul>${m.lessons.map((l, i) => `<li class="${d[i] ? "done" : ""}"><input type="checkbox" data-les="${i}" ${d[i] ? "checked" : ""}>${esc(l)}</li>`).join("")}</ul></div>`; }).join("")}</div>
-      <div><div class="panel"><h3>Resources</h3><ul class="flist"><li>${I.file}${t("ac_style")}<span class="dl">↓</span></li><li>${I.file}${t("ac_templates")}<span class="dl">↓</span></li><li>${I.file}${t("ac_fonts")}<span class="dl">↓</span></li></ul></div></div></div>`;
+    const G = window.GUIDE;
+    if (!G) return `<div class="ph"><div><h1>${t("ac_title")}</h1><p><a href="guide.html">Open the Creator Guide</a></p></div></div>`;
+    let done = {}; try { done = JSON.parse(localStorage.getItem("likha-guide:done") || "{}") || {}; } catch (e) {}
+    const mods = G.modules, n = mods.filter((m) => done[m.id]).length, next = mods.find((m) => !done[m.id]);
+    return `<div class="ph"><div><h1>Creator Guide</h1><p>Short video lessons on how LIKHA work is briefed, edited, checked and delivered. Read it before your first order and keep it open while you edit.</p></div><div class="kpi" style="min-width:180px"><span>${t("ac_progress")}</span><b>${n}/${mods.length}</b></div></div>
+      <div class="g2"><div>${mods.map((m) => `<a class="mod" href="guide.html#${m.id}" style="display:block;text-decoration:none;color:inherit"><h3>${esc(m.num)} · ${esc(m.nav)}<span class="sm muted">${m.mins} min${done[m.id] ? " · " + t("ac_done") : ""}</span></h3><p class="sm muted" style="margin:4px 0 0">${esc(m.blurb)}</p></a>`).join("")}</div>
+      <div><div class="panel"><h3>${next ? "Up next" : "All modules done"}</h3><p class="sm">${next ? esc(next.title) : "Keep the QC checklist open for every delivery."}</p><a class="btn btn-dark" href="guide.html#${next ? next.id : "qc"}">${next ? "Start lesson" : "Open QC checklist"}</a></div>
+        <div class="panel" style="margin-top:14px"><h3>Quick links</h3><ul class="flist"><li><a href="guide.html#qc" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;width:100%">${I.file}QC checklist</a></li><li><a href="guide.html#messages" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;width:100%">${I.file}Message templates</a></li><li><a href="guide.html#subtitles" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;width:100%">${I.file}Caption preset</a></li><li><a href="guide.html#faq" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;width:100%">${I.file}FAQ</a></li></ul></div></div></div>`;
   }
 
   /* ---------- settings ---------- */
