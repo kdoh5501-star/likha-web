@@ -174,7 +174,7 @@
         <section class="dsec" id="d-rv"><h2>리뷰</h2>
           <div class="rv-sum"><div><div class="big num">${s.rate}</div><div class="star" style="font-size:16px">★★★★★</div><div class="xs muted">리뷰 ${s.rv}개</div></div><div class="bars">${[5, 4, 3, 2, 1].map(n => `<div class="bar"><span style="width:14px">${n}점</span><i><b style="width:${[82, 14, 3, 1, 0][5 - n]}%"></b></i><span class="num" style="width:30px;text-align:right">${[82, 14, 3, 1, 0][5 - n]}%</span></div>`).join("")}</div></div>
           ${rvs.map(r => `<div class="rv"><div class="h"><span>${stars(r.sc)} <b>${r.who}</b> · ${r.pk}</span><span class="num">${r.d}</span></div><p>${esc(r.t)}</p></div>`).join("")}</section>
-        <section class="dsec" id="d-exp"><h2>크리에이터</h2><a class="expert" href="#creator-${c.id}"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="min-width:0;flex:1"><b style="font-size:16px">${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted" style="margin-top:2px">${c.role} · 경력 ${c.years}년 · LIKHA 아카데미 수료</div><div class="stats"><span>완료 ${c.done}건</span><span>평점 ${c.rate}</span><span>응답 ${c.resp}</span></div></div>${icon(I.chev, 18)}</a></section>
+        <section class="dsec" id="d-exp"><h2>크리에이터</h2><a class="expert" href="#creator-${c.id}"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="min-width:0;flex:1"><b style="font-size:16px">${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted" style="margin-top:2px">${c.role} · 경력 ${c.years}년 · LIKHA 테스트 통과</div><div class="stats"><span>완료 ${c.done}건</span><span>평점 ${c.rate}</span><span>응답 ${c.resp}</span></div></div>${icon(I.chev, 18)}</a></section>
         <section class="dsec faq" id="d-faq"><h2>취소·환불 규정 및 FAQ</h2>
           <details open><summary>작업 시작 전 취소</summary><p>요구사항 제출 전에는 전액 환불됩니다. 결제 수단으로 즉시 취소 처리됩니다.</p></details>
           <details><summary>작업 시작 후 취소</summary><p>진행 정도에 따라 남은 분량만큼 환불됩니다. 납품 후에는 수정 요청으로 해결하며, 구매 확정 후에는 환불되지 않습니다. 회사 귀책으로 납기를 지키지 못하면 전액 환불합니다.</p></details>
@@ -333,7 +333,7 @@
   function vApply() {
     return `<div class="wrap">
       <div class="apply-hero"><div><span class="eyebrow" style="color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px">FOR CREATORS</span><h1>Edit for Korean brands.<br>Get paid per project.</h1><p>LIKHA connects Filipino video editors and designers with Korean YouTube channels, clinics, and e-commerce brands. A Korean PM reviews every delivery, so you learn Korean-style editing fast.</p><div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn btn-accent btn-lg" href="#apply-form" data-jump="apply-form">Apply now</a><a class="btn btn-line btn-lg" href="#category-all">See services</a></div></div>
-        <div class="benefits"><div><b>Steady orders from Korea</b><span>Not one-off gigs: monthly volume from channels that post every day.</span></div><div><b>Free Creator Guide</b><span>Video lessons on Korean caption style, briefs, QC and delivery. <a href="guide.html">Open the guide</a>.</span></div><div><b>PHP payouts via GCash or bank</b><span>Per project, on a fixed schedule. No application fees, ever.</span></div></div></div>
+        <div class="benefits"><div><b>Steady orders from Korea</b><span>Not one-off gigs: monthly volume from channels that post every day.</span></div><div><b>Korean PM feedback</b><span>A Korean PM reviews every delivery, so you learn Korean-style editing on real jobs.</span></div><div><b>PHP payouts via GCash or bank</b><span>Per project, on a fixed schedule. No application fees, ever.</span></div></div></div>
       <div class="panel" id="apply-form" style="max-width:720px;margin:24px auto 60px;scroll-margin-top:100px"><h2>Application</h2>
         <form id="applyForm" novalidate style="display:flex;flex-direction:column;gap:14px">
           <div class="two"><div class="field"><label for="ap-name">Full name</label><input type="text" id="ap-name"></div><div class="field"><label for="ap-email">Email</label><input type="email" id="ap-email"></div></div>
@@ -379,7 +379,7 @@
     return `<div class="wrap legal"><h1>${T2[0]}</h1><p class="draft">초안입니다. 게시 전에 법률 검토가 필요합니다. 시행일: <span class="ph">[시행일]</span></p>${T2[1]}</div>`;
   }
   function vFaq() {
-    const Q = [["주문하면 누가 작업하나요?", "LIKHA 아카데미를 수료한 필리핀 코어팀 크리에이터가 작업하고, 한국 PM이 납품 전에 검수합니다. 크리에이터 프로필에서 작업 이력과 평점을 볼 수 있어요."],
+    const Q = [["주문하면 누가 작업하나요?", "LIKHA 테스트를 통과한 필리핀 코어팀 크리에이터가 작업하고, 한국 PM이 납품 전에 검수합니다. 크리에이터 프로필에서 작업 이력과 평점을 볼 수 있어요."],
       ["한국어로 요청해도 되나요?", "네. 요청사항은 한국어로 적어 주세요. PM이 크리에이터에게 전달하고, 메시지도 PM이 함께 봅니다."],
       ["원본 영상은 어떻게 보내나요?", "결제 후 주문 화면의 요구사항 제출에서 업로드합니다. 대용량은 드라이브 링크로 보내 주셔도 됩니다. 원본은 LIKHA 클라우드에서만 관리됩니다."],
       ["수정은 몇 번까지 되나요?", "패키지에 적힌 횟수만큼 포함되며, 추가 수정은 옵션으로 구매할 수 있습니다."],

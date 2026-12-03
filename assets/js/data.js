@@ -17,9 +17,9 @@ window.LIKHA_DATA = (function () {
 
   const CR = [
     { id: 1, name: "Maria Santos", init: "MS", color: "#B45309", role: "숏폼 편집", years: 3, tools: ["CapCut", "Premiere Pro", "한국식 자막"], done: 214, resp: "1시간 이내", rate: 4.9, rv: 163, level: "Level 3",
-      bio: "릴스와 쇼츠를 매일 편집합니다. 첫 3초 훅과 한국식 강조 자막에 강하고, 쇼핑몰·병원·교육 채널 숏폼을 주로 맡고 있습니다. LIKHA 아카데미 1기 수료." },
+      bio: "릴스와 쇼츠를 매일 편집합니다. 첫 3초 훅과 한국식 강조 자막에 강하고, 쇼핑몰·병원·교육 채널 숏폼을 주로 맡고 있습니다." },
     { id: 2, name: "Juan Reyes", init: "JR", color: "#1D4ED8", role: "썸네일·그래픽 디자인", years: 4, tools: ["Photoshop", "Illustrator", "Figma"], done: 388, resp: "30분 이내", rate: 4.9, rv: 291, level: "Level 4",
-      bio: "유튜브 썸네일과 배너를 디자인합니다. 한글 타이포를 크게 쓰는 한국 유튜브 스타일을 아카데미에서 따로 훈련했습니다." },
+      bio: "유튜브 썸네일과 배너를 디자인합니다. 한글 타이포를 크게 쓰는 한국 유튜브 스타일에 익숙합니다." },
     { id: 3, name: "Ana Lim", init: "AL", color: "#6D28D9", role: "유튜브 롱폼 편집", years: 5, tools: ["Premiere Pro", "DaVinci Resolve"], done: 156, resp: "2시간 이내", rate: 4.8, rv: 138, level: "Level 3",
       bio: "인터뷰, 강의, 브이로그 롱폼을 편집합니다. 컷 리듬과 색보정을 꼼꼼하게 봅니다." },
     { id: 4, name: "Kevin Dela Cruz", init: "KD", color: "#0F766E", role: "모션그래픽", years: 4, tools: ["After Effects", "Cinema 4D"], done: 97, resp: "3시간 이내", rate: 4.9, rv: 61, level: "Level 2",
