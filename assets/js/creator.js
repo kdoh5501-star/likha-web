@@ -99,7 +99,7 @@
       `<div class="sec" style="margin-top:14px">LIKHA</div><a href="index.html">${I.back}${t("back_site")}</a>`;
     $("#tab").innerHTML = [["dash", "nav_dash", I.dash], ["board", "nav_board", I.board], ["tasks", "nav_tasks", I.tasks], ["msgs", "nav_msgs", I.msgs], ["earn", "nav_earn", I.earn]].map(([k, lk, ic]) => `<a href="#${k}" class="${on(k)}">${ic}${t(lk)}${counts[k] ? `<span class="n">${counts[k]}</span>` : ""}</a>`).join("");
     $("#langsw").innerHTML = window.I18N.langs.map(([c, n]) => `<button type="button" data-lang="${c}" class="${c === window.I18N.lang ? "on" : ""}" aria-pressed="${c === window.I18N.lang}">${c.toUpperCase()}</button>`).join("");
-    $("#avatar").textContent = st.profile.initials; $("#hdrLvl").textContent = "Lv." + st.profile.level;
+    const anon = LIVE && !DB.auth.user; $("#avatar").hidden = anon; $("#hdrLvl").hidden = anon; $("#avatar").textContent = anon ? "" : st.profile.initials; $("#hdrLvl").textContent = anon ? "" : "Lv." + st.profile.level;
     $$("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
     renderBell();
   }
