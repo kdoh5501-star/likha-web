@@ -1,4 +1,4 @@
-/* LIKHA 예시 데이터 — 실제 서비스에서는 API로 대체 */
+/* LIKHA 카탈로그 — 카테고리·주문 단계는 고정, 서비스는 DB에서 로드 */
 window.LIKHA_DATA = (function () {
   const CATS = [
     { id: "shorts", name: "숏폼 편집", sub: "릴스 · 쇼츠 · 틱톡", subs: ["릴스·쇼츠", "틱톡", "광고 숏폼", "롱폼 → 숏폼 분할"],
@@ -15,86 +15,42 @@ window.LIKHA_DATA = (function () {
       ic: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 13h4M13 13h4M7 16h10"/>' }
   ];
 
-  const CR = [
-    { id: 1, name: "Maria Santos", init: "MS", color: "#B45309", role: "숏폼 편집", years: 3, tools: ["CapCut", "Premiere Pro", "한국식 자막"], done: 214, resp: "1시간 이내", rate: 4.9, rv: 163, level: "Level 3",
-      bio: "릴스와 쇼츠를 매일 편집합니다. 첫 3초 훅과 한국식 강조 자막에 강하고, 쇼핑몰·병원·교육 채널 숏폼을 주로 맡고 있습니다." },
-    { id: 2, name: "Juan Reyes", init: "JR", color: "#1D4ED8", role: "썸네일·그래픽 디자인", years: 4, tools: ["Photoshop", "Illustrator", "Figma"], done: 388, resp: "30분 이내", rate: 4.9, rv: 291, level: "Level 4",
-      bio: "유튜브 썸네일과 배너를 디자인합니다. 한글 타이포를 크게 쓰는 한국 유튜브 스타일에 익숙합니다." },
-    { id: 3, name: "Ana Lim", init: "AL", color: "#6D28D9", role: "유튜브 롱폼 편집", years: 5, tools: ["Premiere Pro", "DaVinci Resolve"], done: 156, resp: "2시간 이내", rate: 4.8, rv: 138, level: "Level 3",
-      bio: "인터뷰, 강의, 브이로그 롱폼을 편집합니다. 컷 리듬과 색보정을 꼼꼼하게 봅니다." },
-    { id: 4, name: "Kevin Dela Cruz", init: "KD", color: "#0F766E", role: "모션그래픽", years: 4, tools: ["After Effects", "Cinema 4D"], done: 97, resp: "3시간 이내", rate: 4.9, rv: 61, level: "Level 2",
-      bio: "로고 인트로, 모션 타이틀, 인포그래픽 영상을 만듭니다." },
-    { id: 5, name: "Bea Garcia", init: "BG", color: "#BE185D", role: "AI 영상 제작", years: 2, tools: ["Runway", "Kling", "Midjourney"], done: 73, resp: "1시간 이내", rate: 4.7, rv: 69, level: "Level 2",
-      bio: "AI 이미지와 영상 툴로 광고 숏폼과 아바타 설명 영상을 제작합니다." },
-    { id: 6, name: "Paolo Cruz", init: "PC", color: "#4D7C0F", role: "롱폼 편집 · 자막", years: 3, tools: ["Premiere Pro", "Subtitle Edit"], done: 182, resp: "1시간 이내", rate: 4.8, rv: 140, level: "Level 3",
-      bio: "전문직 채널 롱폼 편집과 한↔영 자막 작업을 합니다." }
-  ];
-
-  const P = (n, price, days, rev, desc, inc) => ({ n, price, days, rev, desc, inc });
-  const OPT = (id, n, price, desc) => ({ id, n, price, desc });
-  const SV = [
-    { id: 1, cat: "shorts", cr: 1, title: "첫 3초 훅부터 한국식 자막까지, 릴스·쇼츠 편집해 드립니다", rate: 4.9, rv: 128, pal: 0, hook: "첫 3초가\n전부입니다",
-      desc: "보내주신 원본에서 가장 강한 장면을 앞으로 당기고, 한국식 강조 자막과 효과음을 넣어 숏폼으로 편집합니다. 쇼핑몰, 병원, 학원, 개인 브랜드 채널의 릴스·쇼츠에 맞춰 톤을 조정합니다.",
-      pk: [P("STANDARD", 50000, 2, 2, "쇼츠 1편 (60초 이내)", ["컷편집", "기본 자막", "BGM"]), P("DELUXE", 120000, 3, 2, "쇼츠 3편", ["컷편집", "강조 자막·효과음", "BGM", "썸네일 커버"]), P("PREMIUM", 190000, 4, 3, "쇼츠 5편", ["컷편집", "강조 자막·효과음", "BGM", "썸네일 커버", "훅 문구 기획"])],
-      opts: [OPT("fast", "빠른 납품 (24시간)", 20000, "작업일을 하루로 단축"), OPT("rev", "수정 1회 추가", 10000, ""), OPT("src", "프로젝트 원본 파일", 30000, "CapCut·Premiere 프로젝트 제공")] },
-    { id: 2, cat: "shorts", cr: 6, title: "인터뷰·강의 롱폼 하나를 쇼츠 5편으로 쪼개 드립니다", rate: 4.8, rv: 64, pal: 1, hook: "1편 → 5편",
-      desc: "롱폼 원본 하나에서 반응이 좋을 구간을 골라 쇼츠 여러 편으로 만듭니다. 구간 선정 이유를 짧게 적어 함께 드립니다.",
-      pk: [P("STANDARD", 90000, 3, 2, "쇼츠 3편", ["구간 선정", "자막", "세로 크롭"]), P("DELUXE", 140000, 3, 2, "쇼츠 5편", ["구간 선정", "강조 자막", "세로 크롭", "BGM"]), P("PREMIUM", 250000, 5, 3, "쇼츠 10편", ["구간 선정", "강조 자막", "세로 크롭", "BGM", "업로드용 제목 제안"])],
-      opts: [OPT("fast", "빠른 납품 (48시간)", 30000, ""), OPT("rev", "수정 1회 추가", 10000, "")] },
-    { id: 3, cat: "long", cr: 3, title: "유튜브 롱폼 컷편집·자막·색보정을 한 번에 끝내 드립니다", rate: 4.8, rv: 91, pal: 2, hook: "10분 롱폼",
-      desc: "10분 내외 유튜브 영상을 컷편집, 자막, 색보정까지 끝내서 바로 업로드할 수 있는 상태로 납품합니다. 채널 톤에 맞는 자막 스타일을 먼저 제안합니다.",
-      pk: [P("STANDARD", 300000, 4, 2, "10분 이내 1편", ["컷편집", "기본 자막", "BGM"]), P("DELUXE", 450000, 5, 2, "15분 이내 1편", ["컷편집", "강조 자막", "BGM·효과음", "색보정"]), P("PREMIUM", 700000, 7, 3, "20분 이내 1편", ["컷편집", "강조 자막", "BGM·효과음", "색보정", "인서트 그래픽", "썸네일 1종"])],
-      opts: [OPT("fast", "빠른 납품 (-2일)", 80000, ""), OPT("thumb", "썸네일 1종 추가", 30000, ""), OPT("src", "프로젝트 원본 파일", 50000, "")] },
-    { id: 4, cat: "long", cr: 6, title: "병원·법률·세무 전문직 채널 롱폼 편집 (용어 자막 검수 포함)", rate: 4.9, rv: 47, pal: 3, hook: "전문직 채널",
-      desc: "전문 용어 자막과 인포 그래픽이 많은 전문직 채널 영상을 편집합니다. 한국 PM이 용어 표기를 한 번 더 확인합니다.",
-      pk: [P("STANDARD", 350000, 5, 2, "10분 이내 1편", ["컷편집", "용어 자막", "BGM"]), P("DELUXE", 500000, 5, 2, "15분 이내 1편", ["컷편집", "용어 자막", "인포 그래픽 3개", "BGM"]), P("PREMIUM", 800000, 7, 3, "20분 이내 1편", ["컷편집", "용어 자막", "인포 그래픽 6개", "BGM", "쇼츠 2편 추가"])],
-      opts: [OPT("fast", "빠른 납품 (-2일)", 80000, ""), OPT("rev", "수정 1회 추가", 30000, "")] },
-    { id: 5, cat: "thumb", cr: 2, title: "클릭률을 올리는 유튜브 썸네일 디자인 (시안 선택형)", rate: 4.9, rv: 233, pal: 4, hook: "조회수\n2배",
-      desc: "채널 톤에 맞춰 한글 타이포가 크게 보이는 썸네일을 만듭니다. 시안을 여러 개 받아 고르는 방식입니다.",
-      pk: [P("STANDARD", 30000, 1, 2, "썸네일 1종", ["시안 1개", "원본 PSD"]), P("DELUXE", 70000, 2, 2, "썸네일 3종", ["시안 3개", "원본 PSD"]), P("PREMIUM", 110000, 2, 3, "썸네일 5종", ["시안 5개", "원본 PSD", "채널 아트 1종"])],
-      opts: [OPT("fast", "당일 납품", 10000, ""), OPT("rev", "수정 1회 추가", 5000, "")] },
-    { id: 6, cat: "thumb", cr: 2, title: "쇼핑몰 상세페이지·이벤트 배너 디자인", rate: 4.8, rv: 58, pal: 5, hook: "상세페이지",
-      desc: "상품 상세페이지와 이벤트 배너를 디자인합니다. PC·모바일 사이즈를 함께 드립니다.",
-      pk: [P("STANDARD", 150000, 3, 2, "배너 3종", ["PC·모바일 사이즈"]), P("DELUXE", 350000, 5, 2, "상세페이지 1개", ["10섹션 이내", "원본 파일"]), P("PREMIUM", 550000, 7, 3, "상세페이지 + 배너", ["15섹션 이내", "배너 3종", "원본 파일"])],
-      opts: [OPT("fast", "빠른 납품 (-1일)", 40000, "")] },
-    { id: 7, cat: "motion", cr: 4, title: "브랜드 로고 인트로·모션 타이틀 제작", rate: 4.9, rv: 39, pal: 3, hook: "INTRO",
-      desc: "채널과 브랜드 로고를 살린 5~10초 인트로와 타이틀 템플릿을 만듭니다.",
-      pk: [P("STANDARD", 120000, 3, 2, "인트로 5초", ["로고 애니메이션", "효과음"]), P("DELUXE", 220000, 4, 2, "인트로 10초", ["로고 애니메이션", "효과음", "타이틀 템플릿 1종"]), P("PREMIUM", 380000, 6, 3, "인트로 + 템플릿 세트", ["인트로 10초", "타이틀·하단 자막 템플릿", "원본 AEP"])],
-      opts: [OPT("src", "After Effects 원본", 50000, ""), OPT("rev", "수정 1회 추가", 20000, "")] },
-    { id: 8, cat: "motion", cr: 4, title: "숫자와 그래프로 설명하는 인포그래픽 영상", rate: 4.8, rv: 22, pal: 1, hook: "+37%",
-      desc: "보고서, IR, 제품 설명을 인포그래픽 모션 영상으로 만듭니다.",
-      pk: [P("STANDARD", 250000, 5, 2, "30초", ["스크립트 정리", "그래프 모션"]), P("DELUXE", 420000, 6, 2, "60초", ["스크립트 정리", "그래프 모션", "내레이션 싱크"]), P("PREMIUM", 680000, 8, 3, "90초", ["스크립트 정리", "그래프 모션", "내레이션 싱크", "영문 버전"])],
-      opts: [OPT("voice", "AI 내레이션 추가", 50000, ""), OPT("rev", "수정 1회 추가", 30000, "")] },
-    { id: 9, cat: "ai", cr: 5, title: "촬영 없이 AI 이미지·영상으로 광고 숏폼을 만들어 드립니다", rate: 4.7, rv: 51, pal: 5, hook: "AI AD",
-      desc: "촬영 없이 제품 사진과 AI 영상 툴로 광고용 숏폼을 만듭니다. 장면 컷을 먼저 보여드리고 확정 후 영상화합니다.",
-      pk: [P("STANDARD", 150000, 3, 2, "15초 1편", ["AI 장면 6컷", "자막", "BGM"]), P("DELUXE", 280000, 4, 2, "15초 2편", ["AI 장면 12컷", "자막", "BGM"]), P("PREMIUM", 450000, 6, 3, "30초 2편", ["AI 장면 20컷", "자막", "BGM", "AI 내레이션"])],
-      opts: [OPT("voice", "AI 내레이션", 40000, ""), OPT("rev", "장면 재생성 1회", 30000, "")] },
-    { id: 10, cat: "ai", cr: 5, title: "AI 아바타가 설명하는 제품·강의 영상 제작", rate: 4.6, rv: 18, pal: 2, hook: "AVATAR",
-      desc: "스크립트를 주시면 AI 아바타가 설명하는 영상으로 만듭니다. 슬라이드 합성과 자막을 포함합니다.",
-      pk: [P("STANDARD", 120000, 2, 2, "1분", ["아바타 1종", "자막"]), P("DELUXE", 220000, 3, 2, "3분", ["아바타 1종", "자막", "슬라이드 합성"]), P("PREMIUM", 400000, 5, 3, "5분", ["아바타 2종", "자막", "슬라이드 합성", "영문 버전"])],
-      opts: [OPT("voice", "목소리 클론", 60000, "")] },
-    { id: 11, cat: "sub", cr: 6, title: "한↔영 유튜브 자막·번역, SRT 파일로 납품합니다", rate: 4.8, rv: 76, pal: 4, hook: "KR ⇄ EN",
-      desc: "영상 대사를 받아 쓰고 한국어와 영어 자막 파일을 만듭니다. 타임코드 싱크까지 맞춰 드립니다.",
-      pk: [P("STANDARD", 40000, 2, 2, "10분 영상 1개 언어", ["받아쓰기", "SRT 파일"]), P("DELUXE", 70000, 2, 2, "10분 영상 2개 언어", ["받아쓰기", "한·영 SRT"]), P("PREMIUM", 120000, 3, 3, "20분 영상 2개 언어", ["받아쓰기", "한·영 SRT", "자막 디자인 입히기"])],
-      opts: [OPT("fast", "당일 납품", 15000, ""), OPT("burn", "영상에 자막 입히기", 20000, "")] },
-    { id: 12, cat: "shorts", cr: 1, title: "쇼핑몰 상품 릴스 10편 묶음, 같은 톤으로 한 번에 제작", rate: 4.9, rv: 35, pal: 0, hook: "10편\n묶음",
-      desc: "상품 사진과 짧은 촬영본으로 릴스 10편을 같은 톤으로 만듭니다. 한 크리에이터가 전담해 톤이 일정합니다.",
-      pk: [P("STANDARD", 350000, 5, 2, "릴스 10편", ["자막·BGM", "전담 크리에이터"]), P("DELUXE", 650000, 7, 2, "릴스 20편", ["자막·BGM", "전담 크리에이터", "썸네일 커버"]), P("PREMIUM", 900000, 10, 2, "릴스 30편", ["자막·BGM", "전담 크리에이터 2명", "썸네일 커버", "업로드 캘린더"])],
-      opts: [OPT("fast", "빠른 납품 (-2일)", 60000, ""), OPT("src", "프로젝트 원본 파일", 50000, "")] }
-  ];
-
-  const RV = [
-    ["김**", "요청한 톤 그대로 나왔어요. 자막이 특히 깔끔합니다.", 5],
-    ["박**", "납기보다 하루 빨리 받았고 수정도 바로 반영해 줬어요.", 5],
-    ["이**", "한국 PM이 한 번 더 봐줘서 그런지 오탈자가 하나도 없었어요.", 5],
-    ["최**", "처음 맡겨봤는데 가격 대비 만족스럽습니다. 다음 달도 맡길게요.", 4],
-    ["정**", "레퍼런스를 정확히 이해하고 작업해 줬어요. 응답도 빠릅니다.", 5]
-  ];
+  /* 서비스·크리에이터는 DB(services, 승인된 것만)에서 불러온다. 예시 데이터 없음. */
+  const CR = [], SV = [], RV = [];
+  const COLORS = ["#B45309", "#1D4ED8", "#6D28D9", "#0F766E", "#BE185D", "#4D7C0F", "#9A3412", "#334155"];
+  const hash = (x) => { let h = 0; for (const c of String(x)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  function fromRow(r) {
+    const cc = r.creator_card || {}, cid = r.creator_id || ("svc" + r.id);
+    if (!CR.find((c) => c.id === cid)) {
+      const name = cc.name || "LIKHA 크리에이터";
+      CR.push({ id: cid, name, init: name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase(), color: COLORS[hash(cid) % COLORS.length],
+        role: cc.role || "", years: cc.years || 0, tools: cc.tools || [], bio: cc.bio || "", level: "Level " + (cc.level || 1), resp: "" });
+    }
+    return { id: r.id, cat: r.cat, cr: cid, title: r.title, desc: r.description || "", hook: r.hook || "", thumb: r.thumb_url || "", gallery: (r.gallery || []).filter(Boolean),
+      pal: hash(r.id) % 6, rate: 0, rv: 0, created: r.created_at,
+      pk: (r.packages || []).map((p) => ({ n: p.n, price: +p.price, days: +p.days, rev: +p.rev, desc: p.desc || "", inc: p.inc || [] })).filter((p) => p.price > 0),
+      opts: (r.options || []).map((o, i) => ({ id: o.id || "o" + i, n: o.n, price: +o.price, desc: o.desc || "" })) };
+  }
+  let loaded = false;
+  async function load() {
+    try {
+      if (window.DB && window.DB.live) {
+        await window.DB.ready; const sb = window.DB.sb;
+        if (sb) {
+          const { data, error } = await sb.from("services").select("*").eq("active", true).order("created_at", { ascending: false });
+          if (error) throw error;
+          SV.length = 0; CR.length = 0; (data || []).map(fromRow).filter((s) => s.pk.length).forEach((s) => SV.push(s));
+        }
+      }
+    } catch (e) { console.warn("services load failed", e); }
+    loaded = true; return SV;
+  }
+  const ready = load();
 
   const STEPS = [["paid", "결제 완료"], ["req", "요구사항 제출"], ["work", "작업 중"], ["review", "PM 검수"], ["delivered", "납품"], ["done", "구매 확정"]];
 
-  return { CATS, CR, SV, RV, STEPS,
+  return { CATS, CR, SV, RV, STEPS, ready, reload: load, fromRow, get loaded() { return loaded; },
     svc: id => SV.find(s => s.id === +id),
-    cre: id => CR.find(c => c.id === +id),
+    cre: id => CR.find(c => String(c.id) === String(id)),
     cat: id => CATS.find(c => c.id === id) };
 })();

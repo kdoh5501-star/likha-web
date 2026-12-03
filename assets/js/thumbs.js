@@ -75,8 +75,8 @@ window.LIKHA_THUMB = (function () {
   /* 실제 이미지가 있으면 <img>, 없으면 SVG */
   const IMG = window.LIKHA_IMG || {};
   function img(s, ratio, variant) {
-    const key = ratio === "tall" ? "pf" : "thumb";
-    const src = (IMG[key] || {})[s.id];
+    if (!s) return "";
+    const src = s.thumb || "";
     if (src && !variant) return `<img src="${src}" alt="${esc(s.title)}" loading="lazy" decoding="async">`;
     return svg(s, ratio, variant);
   }

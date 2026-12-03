@@ -17,7 +17,7 @@
   const LIVE = !!(window.DB && window.DB.live);
   /* ---------- LIVE: DB 주문 → 화면 모델 ---------- */
   function mapOrder(o, msgs, events) {
-    const s = D.SV.find(x => x.id === o.service_id) || D.SV[0]; const pi = Math.max(0, s.pk.findIndex(p => p.n === o.package_code));
+    const s = D.SV.find(x => x.id === o.service_id) || { id: o.service_id, cat: "shorts", cr: "", title: (o.service && o.service.title) || "LIKHA 서비스", desc: "", pk: [{ n: o.package_code, price: o.amount, days: 0, rev: 0, desc: "", inc: [] }], opts: [], gallery: [] }; if (!D.SV.find(x => x.id === s.id)) D.SV.push(Object.assign(s, { hidden: true })); const pi = Math.max(0, s.pk.findIndex(p => p.n === o.package_code));
     const req = o.requirements || {}; const d = new Date(o.created_at);
     return { id: o.id, orderId: o.order_no, sid: s.id, pi, optNames: o.options || [], qty: o.qty, amount: o.amount, status: o.status === "pending_payment" ? "paid" : o.status, revs: (events || []).filter(e => e.kind === "revision").length,
       req: req.text || "", deliverables: o.deliverables || [], refund: o.payment && o.payment.refund, review: o.rating ? { sc: o.rating, t: o.review } : null, method: "toss", paymentKey: o.payment && o.payment.paymentKey, receiptUrl: o.payment && o.payment.receiptUrl,
@@ -47,8 +47,10 @@
   };
   const stars = n => `<span class="star">${"★".repeat(Math.round(n))}</span>`;
 
+  const NOCR = { id: "", name: "LIKHA 크리에이터", init: "LK", color: "#1F2A6B", level: "Level 1", role: "", years: 0, tools: [], bio: "", resp: "" };
+  const crOf = s => cre(s.cr) || NOCR;
   function card(s) {
-    const c = cre(s.cr);
+    const c = crOf(s);
     return `<a class="scard" href="#service-${s.id}">
       <div class="thumb">${T.img(s)}<span class="badge">${icon(I.shield, 12)} PM 검수</span></div>
       <div class="seller"><span class="mini-av" style="background:${c.color}">${c.init}</span>${esc(c.name)} <span class="tag" style="padding:1px 6px;font-size:11px">${c.level}</span></div>
@@ -60,16 +62,13 @@
 
   /* ---------- views ---------- */
   function vHome() {
-    const pop = [...SV].sort((a, b) => b.rv - a.rv).slice(0, 4);
-    const biz = [12, 6, 11, 4].map(svc);
-    const used = new Set([...pop.slice(0, 4), ...biz].map(s => s.id));
-    const top = [...SV].filter(s => s.rate >= 4.8 && !used.has(s.id)).sort((a, b) => b.rate - a.rate).slice(0, 4);
-    const shorts = SV.filter(s => s.cat === "shorts" || s.cat === "ai").slice(0, 4);
-    const design = SV.filter(s => s.cat === "thumb" || s.cat === "motion").slice(0, 4);
+    const live = SV.filter(s => !s.hidden), byCat = (...cs) => live.filter(s => cs.includes(s.cat)).slice(0, 8);
+    const sec = (h, p, more, list) => list.length ? `<section class="sec"><div class="sec-h"><div><h2>${h}</h2><p>${p}</p></div><a href="${more}">더 보기 →</a></div><div class="card-grid">${list.map(card).join("")}</div></section>` : "";
+    const soon = `<section class="sec"><div class="soon"><div><span class="eyebrow">COMING SOON</span><h2>첫 서비스를 준비하고 있어요</h2><p>테스트를 통과한 크리에이터의 서비스가 PM 검수를 거쳐 순서대로 공개됩니다. 지금 바로 맡기고 싶다면 맞춤 견적으로 요청해 주세요. 담당 PM이 가격과 일정을 제안드립니다.</p></div><div class="soon-acts"><a class="btn btn-accent btn-lg" href="#request">맞춤 견적 요청</a><a class="btn btn-line btn-lg" href="#apply">크리에이터로 등록하기</a></div></div></section>`;
     const slides = [
       { cls: "", eye: "CREATOR 모집 · LAUNCH EVENT", h: "크리에이터를 모집합니다<br>런칭 2개월 수수료 0%", p: "Now hiring Filipino video editors & designers. 0% platform fee for the first 2 months after launch.", btn: ["이벤트 자세히 보기", "#notice-creator-zero-fee"], art: 1 },
       { cls: "", eye: "LIKHA 영상 편집 마켓", h: "한국 PM이 검수하는<br>영상 편집, 더 저렴하게", p: "필리핀 코어 크리에이터가 편집하고 한국 PM이 납품 전에 한 번 더 확인합니다. 숏폼부터 롱폼, 썸네일까지 한 곳에서.", btn: ["서비스 둘러보기", "#category-shorts"], art: 1 },
-      { cls: "t2", eye: "NEW · 숏폼 패키지", h: "릴스 10편, 같은 톤으로<br>한 번에 제작", p: "한 크리에이터가 전담해서 채널 톤이 흔들리지 않습니다. 쇼핑몰·병원·학원 채널에 맞춘 묶음 상품.", btn: ["패키지 보기", "#service-12"], art: 2 },
+      { cls: "t2", eye: "한국 PM 전수 검수", h: "모든 납품물은<br>한국 PM이 먼저 확인합니다", p: "자막 오탈자, 음량, 비율, 요청 반영 여부를 체크리스트로 확인한 뒤 전달합니다.", btn: ["진행 방식 보기", "#faq"], art: 2 },
       { cls: "t3", eye: "맞춤 견적", h: "원하는 작업을 올리면<br>크리에이터가 제안합니다", p: "월 물량, 납기, 레퍼런스만 적어 주세요. 보통 2시간 안에 가격과 일정 제안이 도착합니다.", btn: ["맞춤 견적 요청", "#request"], art: 3 }
     ];
     return `<div class="wrap">
@@ -78,17 +77,14 @@
         <div class="dots">${slides.map((_, i) => `<button type="button" data-dot="${i}" class="${i === 0 ? "on" : ""}" aria-label="${i + 1}번 배너"></button>`).join("")}</div>
       </section>
       <nav class="quick" aria-label="카테고리">${CATS.map(c => `<a href="#category-${c.id}"><span class="ic">${icon(c.ic, 24)}</span><b>${c.name}</b></a>`).join("")}</nav>
-      <section class="sec"><div class="sec-h"><div><h2>LIKHA 추천 서비스</h2><p>처음 맡겨 보기 좋은 서비스</p></div><a href="#category-all">전체 보기 →</a></div><div class="card-grid">${pop.map(card).join("")}</div></section>
-      <section class="sec"><div class="sec-h"><div><h2>쇼핑몰 · 병원 · 학원 사장님이 많이 찾아요</h2><p>매일 콘텐츠를 올려야 하는 사업자를 위한 묶음</p></div><a href="#category-shorts">더 보기 →</a></div><div class="card-grid">${biz.map(card).join("")}</div></section>
+      ${!D.loaded ? `<section class="sec"><div class="card-grid">${"<div class=\"scard sk\"><div class=\"thumb\"></div></div>".repeat(4)}</div></section>` : live.length ? sec("새로 등록된 서비스", "PM 검수를 통과해 공개된 서비스", "#category-all", live.slice(0, 8)) : soon}
       <section class="sec" style="padding-top:8px"><div class="trust">
         <div><span class="ic">${icon(I.shield, 20)}</span><div><b>한국 PM 전수 검수</b><span>자막 오탈자, 음량, 비율, 요청 반영을 납품 전에 확인</span></div></div>
         <div><span class="ic">${icon(I.won, 20)}</span><div><b>국내 외주보다 저렴</b><span>필리핀 코어팀이 작업해 같은 품질을 더 낮은 비용으로</span></div></div>
         <div><span class="ic">${icon(I.chat, 20)}</span><div><b>한국어로 요청</b><span>한국어로 쓰면 PM이 크리에이터에게 전달</span></div></div>
         <div><span class="ic">${icon(I.lock, 20)}</span><div><b>안전 결제·세금계산서</b><span>토스페이먼츠 결제, 구매 확정 전까지 환불 보장</span></div></div>
       </div></section>
-      <section class="sec"><div class="sec-h"><div><h2>숏폼 · AI 영상</h2><p>매일 올리는 채널을 위한 서비스</p></div><a href="#category-shorts">더 보기 →</a></div><div class="card-grid">${shorts.map(card).join("")}</div></section>
-      <section class="sec"><div class="sec-h"><div><h2>한국 PM이 검수하는 서비스</h2><p>모든 납품물을 한국 PM이 확인한 뒤 전달합니다</p></div><a href="#category-all">전체 보기 →</a></div><div class="card-grid">${top.map(card).join("")}</div></section>
-      <section class="sec"><div class="sec-h"><div><h2>썸네일 · 모션그래픽</h2><p>클릭률과 완성도를 올리는 디자인</p></div><a href="#category-thumb">더 보기 →</a></div><div class="card-grid">${design.map(card).join("")}</div></section>
+      ${live.length > 4 ? sec("숏폼 · AI 영상", "매일 올리는 채널을 위한 서비스", "#category-shorts", byCat("shorts", "ai").slice(0, 4)) + sec("유튜브 롱폼 · 자막", "업로드까지 한 번에", "#category-long", byCat("long", "sub").slice(0, 4)) + sec("썸네일 · 모션그래픽", "클릭률과 완성도를 올리는 디자인", "#category-thumb", byCat("thumb", "motion").slice(0, 4)) : ""}
       <section class="sec"><div class="sec-h"><div><h2>주문부터 납품까지</h2><p>모든 주문은 PM 검수를 거칩니다</p></div></div>
         <div class="process">${STEPS.map(([k, l], i) => `<div class="${k === "review" ? "hl" : ""}"><span class="n">0${i + 1}</span><b>${l}</b><span>${["토스페이먼츠 안전결제", "원본과 요청사항 업로드", "크리에이터가 편집", "한국 PM이 체크리스트로 확인", "결과물 확인, 수정 요청", "확정 후 리뷰 작성"][i]}</span></div>`).join("")}</div></section>
       <section class="sec" style="padding-bottom:56px"><div class="cta2">
@@ -99,12 +95,12 @@
   }
 
   function filtered() {
-    let list = SV.filter(s => st.cat === "all" || s.cat === st.cat);
-    if (st.q) { const q = st.q.toLowerCase(); list = list.filter(s => (s.title + s.desc + (cat(s.cat) || {}).name + cre(s.cr).name).toLowerCase().includes(q)); }
+    let list = SV.filter(s => !s.hidden && (st.cat === "all" || s.cat === st.cat));
+    if (st.q) { const q = st.q.toLowerCase(); list = list.filter(s => (s.title + s.desc + (cat(s.cat) || {}).name + crOf(s).name).toLowerCase().includes(q)); }
     if (st.fast) list = list.filter(s => Math.min(...s.pk.map(p => p.days)) <= 2);
     if (st.minP) list = list.filter(s => minPrice(s) >= +st.minP);
     if (st.maxP) list = list.filter(s => minPrice(s) <= +st.maxP);
-    const sorts = { rec: (a, b) => b.rate * b.rv - a.rate * a.rv, low: (a, b) => minPrice(a) - minPrice(b), high: (a, b) => minPrice(b) - minPrice(a) };
+    const sorts = { rec: (a, b) => String(b.created || "").localeCompare(String(a.created || "")), low: (a, b) => minPrice(a) - minPrice(b), high: (a, b) => minPrice(b) - minPrice(a) };
     return list.sort(sorts[st.sort] || sorts.rec);
   }
   function vCategory() {
@@ -120,7 +116,7 @@
       <section>
         <div class="res-h"><h1>${title}<span class="num">${list.length}개</span></h1><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-line btn-sm m-filter" id="fOpen">${icon(I.filter, 16)} 필터</button><select id="fSort" aria-label="정렬"><option value="rec">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select></div></div>
         ${c ? `<div class="subcats"><button class="chip ${!st.sub ? "on" : ""}" data-sub="">전체</button>${c.subs.map(x => `<button class="chip ${st.sub === x ? "on" : ""}" data-sub="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
-        ${list.length ? `<div class="card-grid">${list.map(card).join("")}</div>` : empty("조건에 맞는 서비스가 없어요", "검색어나 필터를 바꾸거나 맞춤 견적을 요청해 보세요.", '<a class="btn btn-accent" href="#request">맞춤 견적 요청</a>')}
+        ${!D.loaded ? `<div class="card-grid">${"<div class=\"scard sk\"><div class=\"thumb\"></div></div>".repeat(4)}</div>` : list.length ? `<div class="card-grid">${list.map(card).join("")}</div>` : !SV.some(s => !s.hidden) ? empty("첫 서비스를 준비하고 있어요", "PM 검수를 통과한 서비스가 곧 공개됩니다. 지금은 맞춤 견적으로 바로 요청하실 수 있어요.", '<a class="btn btn-accent" href="#request">맞춤 견적 요청</a>') : empty("조건에 맞는 서비스가 없어요", "검색어나 필터를 바꾸거나 맞춤 견적을 요청해 보세요.", '<a class="btn btn-accent" href="#request">맞춤 견적 요청</a>')}
         ${st.q ? `<p class="sm" style="margin-top:20px"><button class="link" id="clearQ">검색어 지우기</button></p>` : ""}
       </section>
     </div></div>`;
@@ -146,21 +142,20 @@
       </div></div>`;
   }
   function vService(id) {
-    const s = svc(id); if (!s) return vNotFound();
-    const c = cre(s.cr), pi = st.pkg[s.id] ?? 1, p = s.pk[pi];
-    const rvs = RV.map((r, i) => ({ who: r[0], t: r[1], sc: r[2], d: `2026.10.${String(26 - i * 3).padStart(2, "0")}`, pk: s.pk[i % 3].n }));
-    const more = SV.filter(x => x.cat === s.cat && x.id !== s.id).slice(0, 4);
-    const sib = SV.filter(x => x.cat === s.cat && x.id !== s.id).concat(SV.filter(x => x.cat !== s.cat)).slice(0, 2);
-    const imgs = [T.img(s, "wide"), T.img(s, "tall"), T.img(sib[0], "tall")];
+    const s = svc(id); if (!s || s.hidden) return D.loaded ? vNotFound() : `<div class="wrap sec"><div class="empty"><b>불러오는 중…</b></div></div>`;
+    const c = crOf(s), pi = Math.min(st.pkg[s.id] ?? (s.pk.length > 1 ? 1 : 0), s.pk.length - 1), p = s.pk[pi];
+    const more = SV.filter(x => !x.hidden && x.cat === s.cat && x.id !== s.id).slice(0, 4);
+    const gal = [s.thumb, ...s.gallery].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i);
+    const imgs = gal.length ? gal.map(u => `<img src="${esc(u)}" alt="${esc(s.title)}" loading="lazy" decoding="async">`) : [T.img(s, "wide")];
     return `<div class="wrap"><div class="detail">
       <div style="min-width:0">
         <div class="crumb"><a href="#home">홈</a>${icon(I.chev, 12)}<a href="#category-${s.cat}">${cat(s.cat).name}</a>${icon(I.chev, 12)}<span>${esc(cat(s.cat).subs[0])}</span></div>
         <h1>${esc(s.title)}</h1>
-        <div class="sellerline"><a class="who" href="#creator-${c.id}"><span class="mini-av" style="background:${c.color};width:26px;height:26px;font-size:11px">${c.init}</span>${esc(c.name)}<span class="tag">${c.level}</span></a><span class="dot"></span><span class="muted">응답 ${c.resp}</span></div>
-        <div class="gallery"><div class="main" id="gMain">${imgs[0]}</div><div class="thumbs">${imgs.map((g, i) => `<button type="button" data-g="${i}" class="${i === 0 ? "on" : ""}" aria-label="이미지 ${i + 1}">${g}</button>`).join("")}</div></div>
+        <div class="sellerline"><a class="who" href="#creator-${c.id}"><span class="mini-av" style="background:${c.color};width:26px;height:26px;font-size:11px">${c.init}</span>${esc(c.name)}<span class="tag">${c.level}</span></a></div>
+        <div class="gallery"><div class="main" id="gMain">${imgs[0]}</div>${imgs.length < 2 ? "" : `<div class="thumbs">`}${imgs.length < 2 ? "" : imgs.map((g, i) => `<button type="button" data-g="${i}" class="${i === 0 ? "on" : ""}" aria-label="이미지 ${i + 1}">${g}</button>`).join("") + "</div>"}</div>
         <div id="mPkg"></div>
-        <nav class="dtabs"><a href="#service-${s.id}" data-jump="d-desc" class="on">서비스 설명</a><a href="#service-${s.id}" data-jump="d-price">가격 정보</a><a href="#service-${s.id}" data-jump="d-pf">포트폴리오</a><a href="#service-${s.id}" data-jump="d-exp">크리에이터</a><a href="#service-${s.id}" data-jump="d-faq">환불·FAQ</a></nav>
-        <section class="dsec" id="d-desc"><h2>서비스 설명</h2><p>${esc(s.desc)}</p>
+        <nav class="dtabs"><a href="#service-${s.id}" data-jump="d-desc" class="on">서비스 설명</a><a href="#service-${s.id}" data-jump="d-price">가격 정보</a>${gal.length > 1 ? `<a href="#service-${s.id}" data-jump="d-pf">포트폴리오</a>` : ""}<a href="#service-${s.id}" data-jump="d-exp">크리에이터</a><a href="#service-${s.id}" data-jump="d-faq">환불·FAQ</a></nav>
+        <section class="dsec" id="d-desc"><h2>서비스 설명</h2><p style="white-space:pre-line">${esc(s.desc)}</p>
           <ul class="bul"><li>원본과 결과물은 LIKHA 클라우드로만 주고받습니다. 크리에이터 개인 기기에 저장하지 않습니다.</li><li>납품 전 한국 PM이 체크리스트(요청 반영, 자막, 음량, 비율, 저작권 소재)로 검수합니다.</li><li>수정은 패키지에 적힌 횟수만큼 포함되며, 추가 수정은 옵션으로 구매할 수 있습니다.</li></ul></section>
         <section class="dsec" id="d-price"><h2>가격 정보</h2><div class="pricetbl"><table><thead><tr><th></th>${s.pk.map(x => `<th>${x.n}</th>`).join("")}</tr></thead><tbody>
           <tr><td>가격</td>${s.pk.map(x => `<td class="pn num">${won(x.price)}</td>`).join("")}</tr>
@@ -170,9 +165,9 @@
           <tr><td>포함 사항</td>${s.pk.map(x => `<td>${x.inc.map(esc).join("<br>")}</td>`).join("")}</tr>
         </tbody></table></div>
         ${s.opts.length ? `<h3 style="font-size:15px;margin:18px 0 8px">추가 옵션</h3><div class="pricetbl"><table><tbody>${s.opts.map(o => `<tr><td>${esc(o.n)}</td><td>${esc(o.desc || "")}</td><td class="num" style="text-align:right;font-weight:700">+${won(o.price)}</td></tr>`).join("")}</tbody></table></div>` : ""}</section>
-        <section class="dsec" id="d-pf"><h2>포트폴리오</h2><div class="pf-grid">${[s, sib[0], sib[1]].map(x => `<div>${T.img(x, "tall")}</div>`).join("")}</div><p class="xs muted" style="margin-top:8px">참고용 이미지입니다. 실제 작업물은 상담 시 보여드립니다.</p></section>
+        ${gal.length > 1 ? `<section class="dsec" id="d-pf"><h2>포트폴리오</h2><div class="pf-grid">${gal.slice(1).map(u => `<div><img src="${esc(u)}" alt="" loading="lazy" decoding="async"></div>`).join("")}</div></section>` : ""}
         
-        <section class="dsec" id="d-exp"><h2>크리에이터</h2><a class="expert" href="#creator-${c.id}"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="min-width:0;flex:1"><b style="font-size:16px">${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted" style="margin-top:2px">${c.role} · 경력 ${c.years}년 · LIKHA 테스트 통과</div><div class="stats"><span>응답 ${c.resp}</span></div></div>${icon(I.chev, 18)}</a></section>
+        <section class="dsec" id="d-exp"><h2>크리에이터</h2><a class="expert" href="#creator-${c.id}"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="min-width:0;flex:1"><b style="font-size:16px">${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted" style="margin-top:2px">${[c.role, c.years ? `경력 ${c.years}년` : "", "LIKHA 테스트 통과"].filter(Boolean).join(" · ")}</div></div>${icon(I.chev, 18)}</a></section>
         <section class="dsec faq" id="d-faq"><h2>취소·환불 규정 및 FAQ</h2>
           <details open><summary>작업 시작 전 취소</summary><p>요구사항 제출 전에는 전액 환불됩니다. 결제 수단으로 즉시 취소 처리됩니다.</p></details>
           <details><summary>작업 시작 후 취소</summary><p>진행 정도에 따라 남은 분량만큼 환불됩니다. 납품 후에는 수정 요청으로 해결하며, 구매 확정 후에는 환불되지 않습니다. 회사 귀책으로 납기를 지키지 못하면 전액 환불합니다.</p></details>
@@ -187,12 +182,11 @@
   }
 
   function vCreator(id) {
-    const c = cre(id); if (!c) return vNotFound();
-    const list = SV.filter(s => s.cr === c.id);
+    const c = cre(id); if (!c) return D.loaded ? vNotFound() : `<div class="wrap sec"><div class="empty"><b>불러오는 중…</b></div></div>`;
+    const list = SV.filter(s => !s.hidden && s.cr === c.id);
     return `<div class="wrap">
-      <div class="cp-head"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="flex:1;min-width:0"><h1>${esc(c.name)} <span class="tag">${c.level}</span></h1><div class="muted" style="margin-top:4px">${c.role} · 경력 ${c.years}년 · 필리핀 · LIKHA 코어팀</div><div class="tags" style="margin-top:10px">${c.tools.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div><button class="btn btn-line" data-ask="${list[0] ? list[0].id : ""}">문의하기</button></div>
-      <div class="kpis" style="margin-top:14px"><div class="kpi"><b>${c.resp}</b><span>평균 응답</span></div><div class="kpi"><b>${c.years}년</b><span>편집 경력</span></div></div>
-      <div class="panel" style="margin-top:14px"><h3>소개</h3><p style="color:var(--fg-2)">${esc(c.bio)}</p></div>
+      <div class="cp-head"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="flex:1;min-width:0"><h1>${esc(c.name)} <span class="tag">${c.level}</span></h1><div class="muted" style="margin-top:4px">${[c.role, c.years ? `경력 ${c.years}년` : "", "LIKHA 크리에이터"].filter(Boolean).join(" · ")}</div><div class="tags" style="margin-top:10px">${c.tools.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div><button class="btn btn-line" data-ask="${list[0] ? list[0].id : ""}">문의하기</button></div>
+      ${c.bio ? `<div class="panel" style="margin-top:14px"><h3>소개</h3><p style="color:var(--fg-2);white-space:pre-line">${esc(c.bio)}</p></div>` : ""}
       <section class="sec"><div class="sec-h"><h2>${esc(c.name.split(" ")[0])}님의 서비스</h2></div><div class="card-grid">${list.map(card).join("")}</div></section>
     </div>`;
   }
@@ -254,7 +248,7 @@
   }
   function vOrder(id) {
     const o = st.orders.find(x => String(x.id) === String(id)); if (!o) return vNotFound();
-    const s = svc(o.sid), p = s.pk[o.pi], c = cre(s.cr), idx = STEPS.findIndex(x => x[0] === o.status), left = p.rev - o.revs;
+    const s = svc(o.sid), p = s.pk[o.pi], c = crOf(s), idx = STEPS.findIndex(x => x[0] === o.status), left = p.rev - o.revs;
     let action = "";
     if (o.status === "paid") action = `<div class="panel"><h2>요구사항 제출</h2><div class="notice info">${icon(I.doc, 18)}<span>결제가 완료됐어요. 원본과 요청사항을 제출하면 크리에이터가 바로 작업을 시작합니다.</span></div>
       <div class="field"><label for="rq-text">요청사항</label><textarea id="rq-text" placeholder="예: 첫 3초에 제품 클로즈업, 자막은 노란 박스 스타일, BGM은 밝게. 참고 영상 링크도 적어 주세요."></textarea></div>
@@ -322,7 +316,7 @@
     return `<div class="wrap"><div class="wiz">
       <div class="notice ok">${icon(I.check, 18)}<span><b>견적 요청을 올렸어요.</b> '${esc(a.title)}' 요청에 제안이 도착하면 알림톡과 이메일로 알려드립니다. 아래는 예시 제안입니다.</span></div>
       <h1 style="font-size:20px">도착한 제안 <span class="muted" style="font-weight:500;font-size:15px">3건</span></h1>
-      ${picks.map((s, i) => { const c = cre(s.cr), pi = 1, p = s.pk[pi]; return `<div class="prop"><div class="top"><span class="big-av" style="background:${c.color};width:44px;height:44px;font-size:15px">${c.init}</span><div><b>${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted">${c.role} · 평점 ${c.rate} · 응답 ${c.resp}</div></div><div class="pr"><b class="num">${won(p.price)}</b><span>작업 ${p.days}일 · 수정 ${p.rev}회</span></div></div><p>${msgs[i]}</p><div class="act"><button class="btn btn-accent" data-acc="${s.id}:${pi}">제안 수락하고 결제</button><a class="btn btn-line" href="#creator-${c.id}">프로필 보기</a></div></div>`; }).join("")}
+      ${picks.map((s, i) => { const c = crOf(s), pi = 1, p = s.pk[pi]; return `<div class="prop"><div class="top"><span class="big-av" style="background:${c.color};width:44px;height:44px;font-size:15px">${c.init}</span><div><b>${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted">${c.role} · 평점 ${c.rate} · 응답 ${c.resp}</div></div><div class="pr"><b class="num">${won(p.price)}</b><span>작업 ${p.days}일 · 수정 ${p.rev}회</span></div></div><p>${msgs[i]}</p><div class="act"><button class="btn btn-accent" data-acc="${s.id}:${pi}">제안 수락하고 결제</button><a class="btn btn-line" href="#creator-${c.id}">프로필 보기</a></div></div>`; }).join("")}
       <button class="link" id="wzReset" style="align-self:flex-start">새 요청 작성</button>
     </div></div>`;
   }
@@ -428,7 +422,7 @@
       <button class="btn btn-lg btn-block btn-dark" data-dologin="email">이메일로 계속</button>
       <p class="xs muted">계속하면 <a href="#terms" style="text-decoration:underline">이용약관</a>과 <a href="#privacy" style="text-decoration:underline">개인정보 처리방침</a>에 동의하는 것입니다. ${LIVE ? "" : "데모: 어떤 버튼을 눌러도 로그인됩니다."}</p>`);
   }
-  function askModal(sid) { const s = svc(sid); if (!s) return; const c = cre(s.cr); modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h2>${esc(c.name)}님에게 문의</h2><button class="btn btn-ghost btn-sm" data-close aria-label="닫기">${icon(I.x, 18)}</button></div><p class="muted sm">${esc(s.title)}</p><div class="field"><textarea id="ask-t" placeholder="원본 분량, 납기, 원하는 스타일을 적어 주세요"></textarea></div><button class="btn btn-accent btn-lg btn-block" id="askSend">문의 보내기</button><p class="xs muted">평균 응답 ${c.resp}</p>`); }
+  function askModal(sid) { const s = svc(sid); if (!s) return; const c = crOf(s); modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h2>${esc(c.name)}님에게 문의</h2><button class="btn btn-ghost btn-sm" data-close aria-label="닫기">${icon(I.x, 18)}</button></div><p class="muted sm">${esc(s.title)}</p><div class="field"><textarea id="ask-t" placeholder="원본 분량, 납기, 원하는 스타일을 적어 주세요"></textarea></div><button class="btn btn-accent btn-lg btn-block" id="askSend">문의 보내기</button><p class="xs muted">평균 응답 ${c.resp}</p>`); }
 
   /* ---------- chrome / router ---------- */
   function chrome(view) {
@@ -547,7 +541,7 @@
     }
     /* order */
     const adv = t.closest("[data-adv]"); if (adv) { if (LIVE) return; advance(st.orders.find(x => String(x.id) === adv.dataset.adv)); return; }
-    if (t.closest("#rqSend")) { const v = $("#rq-text").value.trim(); if (!v) { $("#rq-err").hidden = false; $("#rq-text").focus(); return; } const o = curOrder(); o.req = v; const f = $("#rq-file").files; if (LIVE) { (async () => { const files = []; for (const file of f) { try { files.push(await DB.files.upload("sources", file, o.id)); } catch (x) { } } await DB.orders.update(o.id, { status: "req", requirements: { text: v, files } }); await DB.orders.event(o.id, "req", { files: files.length }); })().catch(e => toast(e.message)); } o.msgs.push({ me: true, t: "요구사항을 제출했어요" + (f.length ? ` (파일 ${f.length}개)` : "") }); if (LIVE) { o.status = "req"; if (o.threadId) DB.threads.send(o.threadId, "요구사항을 제출했어요" + (f.length ? ` (파일 ${f.length}개)` : ""), "ko").catch(() => { }); } else { o.status = "work"; o.msgs.push({ w: cre(svc(o.sid).cr).name, t: "Got it! I'll start editing now. 작업 시작할게요!" }); } save(); render(); toast("요구사항을 제출했어요"); return; }
+    if (t.closest("#rqSend")) { const v = $("#rq-text").value.trim(); if (!v) { $("#rq-err").hidden = false; $("#rq-text").focus(); return; } const o = curOrder(); o.req = v; const f = $("#rq-file").files; if (LIVE) { (async () => { const files = []; for (const file of f) { try { files.push(await DB.files.upload("sources", file, o.id)); } catch (x) { } } await DB.orders.update(o.id, { status: "req", requirements: { text: v, files } }); await DB.orders.event(o.id, "req", { files: files.length }); })().catch(e => toast(e.message)); } o.msgs.push({ me: true, t: "요구사항을 제출했어요" + (f.length ? ` (파일 ${f.length}개)` : "") }); if (LIVE) { o.status = "req"; if (o.threadId) DB.threads.send(o.threadId, "요구사항을 제출했어요" + (f.length ? ` (파일 ${f.length}개)` : ""), "ko").catch(() => { }); } else { o.status = "work"; o.msgs.push({ w: crOf(svc(o.sid)).name, t: "Got it! I'll start editing now. 작업 시작할게요!" }); } save(); render(); toast("요구사항을 제출했어요"); return; }
     if (t.closest("#revBtn")) { $("#revForm").hidden = false; $("#rv-text").focus(); return; }
     if (t.closest("#revSend")) { const v = $("#rv-text").value.trim(); if (!v) { $("#rv-text").focus(); return; } const o = curOrder(); o.revs++; o.status = "work"; o.msgs.push({ me: true, t: "수정 요청: " + v }); if (LIVE) { DB.orders.update(o.id, { status: "work" }).then(() => DB.orders.event(o.id, "revision", { text: v })).then(() => o.threadId && DB.threads.send(o.threadId, "수정 요청: " + v, "ko")).catch(e => toast(e.message)); } save(); render(); toast("수정 요청을 보냈어요"); return; }
     if (t.closest("#confirmBtn")) { const o = curOrder(); o.status = "done"; if (LIVE) DB.orders.update(o.id, { status: "done", confirmed_at: new Date().toISOString() }).then(() => DB.orders.event(o.id, "confirmed", {})).catch(e => toast(e.message)); save(); render(); toast("구매 확정했어요"); return; }
@@ -613,4 +607,5 @@
     });
   }
   render();
+  D.ready.then(() => { if (["home", "category", "service", "creator", "404"].includes(cur)) render(); });
 })();

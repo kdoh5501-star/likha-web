@@ -248,4 +248,4 @@ drop policy if exists st_src_rw on storage.objects; create policy st_src_rw on s
 -- ---------- v2 additions (see supabase/migrate_002_deliverables_notify.sql for the incremental version) ----------
 alter table orders add column if not exists deliverables jsonb;
 alter table tasks  add column if not exists paid_out boolean not null default false;
--- 신규 프로젝트는 schema.sql 실행 후 migrate_002_deliverables_notify.sql 도 실행할 것 (알림 트리거 · 견적요청 · 정산 플래그).
+-- 신규 프로젝트는 schema.sql 실행 후 migrate_002, 003, 004 순서로 실행할 것 (004 = 크리에이터 서비스 신청·승인, 예시 서비스 삭제).
