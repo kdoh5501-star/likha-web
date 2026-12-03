@@ -53,7 +53,7 @@
       <div class="thumb">${T.img(s)}<span class="badge">${icon(I.shield, 12)} PM 검수</span></div>
       <div class="seller"><span class="mini-av" style="background:${c.color}">${c.init}</span>${esc(c.name)} <span class="tag" style="padding:1px 6px;font-size:11px">${c.level}</span></div>
       <div class="ttl">${esc(s.title)}</div>
-      <div class="foot"><span class="rating">${stars(1)}<b>${s.rate}</b>(${s.rv})</span><span class="price num">${won(minPrice(s))}<small>~</small></span></div>
+      <div class="foot"><span class="xs muted">PM 검수 포함</span><span class="price num">${won(minPrice(s))}<small>~</small></span></div>
     </a>`;
   }
   const empty = (t, sub, btn) => `<div class="empty">${MATA ? `<img src="${MATA}" alt="">` : ""}<b>${t}</b><span>${sub}</span>${btn || ""}</div>`;
@@ -77,7 +77,7 @@
         <div class="dots">${slides.map((_, i) => `<button type="button" data-dot="${i}" class="${i === 0 ? "on" : ""}" aria-label="${i + 1}번 배너"></button>`).join("")}</div>
       </section>
       <nav class="quick" aria-label="카테고리">${CATS.map(c => `<a href="#category-${c.id}"><span class="ic">${icon(c.ic, 24)}</span><b>${c.name}</b></a>`).join("")}</nav>
-      <section class="sec"><div class="sec-h"><div><h2>지금 가장 많이 찾는 서비스</h2><p>리뷰가 많은 순</p></div><a href="#category-all">전체 보기 →</a></div><div class="card-grid">${pop.map(card).join("")}</div></section>
+      <section class="sec"><div class="sec-h"><div><h2>LIKHA 추천 서비스</h2><p>처음 맡겨 보기 좋은 서비스</p></div><a href="#category-all">전체 보기 →</a></div><div class="card-grid">${pop.map(card).join("")}</div></section>
       <section class="sec"><div class="sec-h"><div><h2>쇼핑몰 · 병원 · 학원 사장님이 많이 찾아요</h2><p>매일 콘텐츠를 올려야 하는 사업자를 위한 묶음</p></div><a href="#category-shorts">더 보기 →</a></div><div class="card-grid">${biz.map(card).join("")}</div></section>
       <section class="sec" style="padding-top:8px"><div class="trust">
         <div><span class="ic">${icon(I.shield, 20)}</span><div><b>한국 PM 전수 검수</b><span>자막 오탈자, 음량, 비율, 요청 반영을 납품 전에 확인</span></div></div>
@@ -86,11 +86,10 @@
         <div><span class="ic">${icon(I.lock, 20)}</span><div><b>안전 결제·세금계산서</b><span>토스페이먼츠 결제, 구매 확정 전까지 환불 보장</span></div></div>
       </div></section>
       <section class="sec"><div class="sec-h"><div><h2>숏폼 · AI 영상</h2><p>매일 올리는 채널을 위한 서비스</p></div><a href="#category-shorts">더 보기 →</a></div><div class="card-grid">${shorts.map(card).join("")}</div></section>
-      <section class="sec"><div class="sec-h"><div><h2>LIKHA가 검증한 평점 4.8 이상 서비스</h2><p>PM 검수 반려율 5% 이하 크리에이터</p></div><a href="#category-all">전체 보기 →</a></div><div class="card-grid">${top.map(card).join("")}</div></section>
+      <section class="sec"><div class="sec-h"><div><h2>한국 PM이 검수하는 서비스</h2><p>모든 납품물을 한국 PM이 확인한 뒤 전달합니다</p></div><a href="#category-all">전체 보기 →</a></div><div class="card-grid">${top.map(card).join("")}</div></section>
       <section class="sec"><div class="sec-h"><div><h2>썸네일 · 모션그래픽</h2><p>클릭률과 완성도를 올리는 디자인</p></div><a href="#category-thumb">더 보기 →</a></div><div class="card-grid">${design.map(card).join("")}</div></section>
       <section class="sec"><div class="sec-h"><div><h2>주문부터 납품까지</h2><p>모든 주문은 PM 검수를 거칩니다</p></div></div>
         <div class="process">${STEPS.map(([k, l], i) => `<div class="${k === "review" ? "hl" : ""}"><span class="n">0${i + 1}</span><b>${l}</b><span>${["토스페이먼츠 안전결제", "원본과 요청사항 업로드", "크리에이터가 편집", "한국 PM이 체크리스트로 확인", "결과물 확인, 수정 요청", "확정 후 리뷰 작성"][i]}</span></div>`).join("")}</div></section>
-      <section class="sec"><div class="sec-h"><div><h2>고객 리뷰</h2><p>예시 리뷰입니다</p></div></div><div class="rvstrip">${RV.slice(0, 3).map(r => `<div>${stars(r[2])}<p>${esc(r[1])}</p><span class="who">${r[0]} · ${["숏폼 편집", "유튜브 롱폼", "썸네일 디자인"][RV.indexOf(r)]}</span></div>`).join("")}</div></section>
       <section class="sec" style="padding-bottom:56px"><div class="cta2">
         <a href="#request"><div><b>원하는 서비스가 없나요?</b><span>맞춤 견적을 요청하면 크리에이터가 제안합니다</span></div><span class="arr">${icon(I.arrow, 18)}</span></a>
         <a href="#apply"><div><b>Are you a video editor?</b><span>Join LIKHA and work with Korean brands</span></div><span class="arr">${icon(I.arrow, 18)}</span></a>
@@ -104,8 +103,8 @@
     if (st.fast) list = list.filter(s => Math.min(...s.pk.map(p => p.days)) <= 2);
     if (st.minP) list = list.filter(s => minPrice(s) >= +st.minP);
     if (st.maxP) list = list.filter(s => minPrice(s) <= +st.maxP);
-    const sorts = { rec: (a, b) => b.rate * b.rv - a.rate * a.rv, rate: (a, b) => b.rate - a.rate, rv: (a, b) => b.rv - a.rv, low: (a, b) => minPrice(a) - minPrice(b), high: (a, b) => minPrice(b) - minPrice(a) };
-    return list.sort(sorts[st.sort]);
+    const sorts = { rec: (a, b) => b.rate * b.rv - a.rate * a.rv, low: (a, b) => minPrice(a) - minPrice(b), high: (a, b) => minPrice(b) - minPrice(a) };
+    return list.sort(sorts[st.sort] || sorts.rec);
   }
   function vCategory() {
     const list = filtered(), c = cat(st.cat);
@@ -118,7 +117,7 @@
         <button class="btn btn-dark btn-block m-only" id="fClose" style="display:none">결과 보기</button>
       </aside>
       <section>
-        <div class="res-h"><h1>${title}<span class="num">${list.length}개</span></h1><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-line btn-sm m-filter" id="fOpen">${icon(I.filter, 16)} 필터</button><select id="fSort" aria-label="정렬"><option value="rec">추천순</option><option value="rate">평점 높은순</option><option value="rv">리뷰 많은순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select></div></div>
+        <div class="res-h"><h1>${title}<span class="num">${list.length}개</span></h1><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-line btn-sm m-filter" id="fOpen">${icon(I.filter, 16)} 필터</button><select id="fSort" aria-label="정렬"><option value="rec">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select></div></div>
         ${c ? `<div class="subcats"><button class="chip ${!st.sub ? "on" : ""}" data-sub="">전체</button>${c.subs.map(x => `<button class="chip ${st.sub === x ? "on" : ""}" data-sub="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
         ${list.length ? `<div class="card-grid">${list.map(card).join("")}</div>` : empty("조건에 맞는 서비스가 없어요", "검색어나 필터를 바꾸거나 맞춤 견적을 요청해 보세요.", '<a class="btn btn-accent" href="#request">맞춤 견적 요청</a>')}
         ${st.q ? `<p class="sm" style="margin-top:20px"><button class="link" id="clearQ">검색어 지우기</button></p>` : ""}
@@ -156,10 +155,10 @@
       <div style="min-width:0">
         <div class="crumb"><a href="#home">홈</a>${icon(I.chev, 12)}<a href="#category-${s.cat}">${cat(s.cat).name}</a>${icon(I.chev, 12)}<span>${esc(cat(s.cat).subs[0])}</span></div>
         <h1>${esc(s.title)}</h1>
-        <div class="sellerline"><a class="who" href="#creator-${c.id}"><span class="mini-av" style="background:${c.color};width:26px;height:26px;font-size:11px">${c.init}</span>${esc(c.name)}<span class="tag">${c.level}</span></a><span class="dot"></span><span class="rating">${stars(1)}<b>${s.rate}</b>&nbsp;(${s.rv})</span><span class="dot"></span><span class="muted">응답 ${c.resp}</span><span class="dot"></span><span class="muted">완료 ${c.done}건</span></div>
+        <div class="sellerline"><a class="who" href="#creator-${c.id}"><span class="mini-av" style="background:${c.color};width:26px;height:26px;font-size:11px">${c.init}</span>${esc(c.name)}<span class="tag">${c.level}</span></a><span class="dot"></span><span class="muted">응답 ${c.resp}</span></div>
         <div class="gallery"><div class="main" id="gMain">${imgs[0]}</div><div class="thumbs">${imgs.map((g, i) => `<button type="button" data-g="${i}" class="${i === 0 ? "on" : ""}" aria-label="이미지 ${i + 1}">${g}</button>`).join("")}</div></div>
         <div id="mPkg"></div>
-        <nav class="dtabs"><a href="#service-${s.id}" data-jump="d-desc" class="on">서비스 설명</a><a href="#service-${s.id}" data-jump="d-price">가격 정보</a><a href="#service-${s.id}" data-jump="d-pf">포트폴리오</a><a href="#service-${s.id}" data-jump="d-rv">리뷰 ${s.rv}</a><a href="#service-${s.id}" data-jump="d-exp">크리에이터</a><a href="#service-${s.id}" data-jump="d-faq">환불·FAQ</a></nav>
+        <nav class="dtabs"><a href="#service-${s.id}" data-jump="d-desc" class="on">서비스 설명</a><a href="#service-${s.id}" data-jump="d-price">가격 정보</a><a href="#service-${s.id}" data-jump="d-pf">포트폴리오</a><a href="#service-${s.id}" data-jump="d-exp">크리에이터</a><a href="#service-${s.id}" data-jump="d-faq">환불·FAQ</a></nav>
         <section class="dsec" id="d-desc"><h2>서비스 설명</h2><p>${esc(s.desc)}</p>
           <ul class="bul"><li>원본과 결과물은 LIKHA 클라우드로만 주고받습니다. 크리에이터 개인 기기에 저장하지 않습니다.</li><li>납품 전 한국 PM이 체크리스트(요청 반영, 자막, 음량, 비율, 저작권 소재)로 검수합니다.</li><li>수정은 패키지에 적힌 횟수만큼 포함되며, 추가 수정은 옵션으로 구매할 수 있습니다.</li></ul></section>
         <section class="dsec" id="d-price"><h2>가격 정보</h2><div class="pricetbl"><table><thead><tr><th></th>${s.pk.map(x => `<th>${x.n}</th>`).join("")}</tr></thead><tbody>
@@ -170,11 +169,9 @@
           <tr><td>포함 사항</td>${s.pk.map(x => `<td>${x.inc.map(esc).join("<br>")}</td>`).join("")}</tr>
         </tbody></table></div>
         ${s.opts.length ? `<h3 style="font-size:15px;margin:18px 0 8px">추가 옵션</h3><div class="pricetbl"><table><tbody>${s.opts.map(o => `<tr><td>${esc(o.n)}</td><td>${esc(o.desc || "")}</td><td class="num" style="text-align:right;font-weight:700">+${won(o.price)}</td></tr>`).join("")}</tbody></table></div>` : ""}</section>
-        <section class="dsec" id="d-pf"><h2>포트폴리오</h2><div class="pf-grid">${[s, sib[0], sib[1]].map(x => `<div>${T.img(x, "tall")}</div>`).join("")}</div><p class="xs muted" style="margin-top:8px">포트폴리오 이미지는 예시입니다. 실제 서비스에서는 크리에이터의 작업물이 표시됩니다.</p></section>
-        <section class="dsec" id="d-rv"><h2>리뷰</h2>
-          <div class="rv-sum"><div><div class="big num">${s.rate}</div><div class="star" style="font-size:16px">★★★★★</div><div class="xs muted">리뷰 ${s.rv}개</div></div><div class="bars">${[5, 4, 3, 2, 1].map(n => `<div class="bar"><span style="width:14px">${n}점</span><i><b style="width:${[82, 14, 3, 1, 0][5 - n]}%"></b></i><span class="num" style="width:30px;text-align:right">${[82, 14, 3, 1, 0][5 - n]}%</span></div>`).join("")}</div></div>
-          ${rvs.map(r => `<div class="rv"><div class="h"><span>${stars(r.sc)} <b>${r.who}</b> · ${r.pk}</span><span class="num">${r.d}</span></div><p>${esc(r.t)}</p></div>`).join("")}</section>
-        <section class="dsec" id="d-exp"><h2>크리에이터</h2><a class="expert" href="#creator-${c.id}"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="min-width:0;flex:1"><b style="font-size:16px">${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted" style="margin-top:2px">${c.role} · 경력 ${c.years}년 · LIKHA 아카데미 수료</div><div class="stats"><span>완료 ${c.done}건</span><span>평점 ${c.rate}</span><span>응답 ${c.resp}</span></div></div>${icon(I.chev, 18)}</a></section>
+        <section class="dsec" id="d-pf"><h2>포트폴리오</h2><div class="pf-grid">${[s, sib[0], sib[1]].map(x => `<div>${T.img(x, "tall")}</div>`).join("")}</div><p class="xs muted" style="margin-top:8px">참고용 이미지입니다. 실제 작업물은 상담 시 보여드립니다.</p></section>
+        
+        <section class="dsec" id="d-exp"><h2>크리에이터</h2><a class="expert" href="#creator-${c.id}"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="min-width:0;flex:1"><b style="font-size:16px">${esc(c.name)}</b> <span class="tag">${c.level}</span><div class="sm muted" style="margin-top:2px">${c.role} · 경력 ${c.years}년 · LIKHA 테스트 통과</div><div class="stats"><span>응답 ${c.resp}</span></div></div>${icon(I.chev, 18)}</a></section>
         <section class="dsec faq" id="d-faq"><h2>취소·환불 규정 및 FAQ</h2>
           <details open><summary>작업 시작 전 취소</summary><p>요구사항 제출 전에는 전액 환불됩니다. 결제 수단으로 즉시 취소 처리됩니다.</p></details>
           <details><summary>작업 시작 후 취소</summary><p>진행 정도에 따라 남은 분량만큼 환불됩니다. 납품 후에는 수정 요청으로 해결하며, 구매 확정 후에는 환불되지 않습니다. 회사 귀책으로 납기를 지키지 못하면 전액 환불합니다.</p></details>
@@ -193,7 +190,7 @@
     const list = SV.filter(s => s.cr === c.id);
     return `<div class="wrap">
       <div class="cp-head"><span class="big-av" style="background:${c.color}">${c.init}</span><div style="flex:1;min-width:0"><h1>${esc(c.name)} <span class="tag">${c.level}</span></h1><div class="muted" style="margin-top:4px">${c.role} · 경력 ${c.years}년 · 필리핀 · LIKHA 코어팀</div><div class="tags" style="margin-top:10px">${c.tools.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div><button class="btn btn-line" data-ask="${list[0] ? list[0].id : ""}">문의하기</button></div>
-      <div class="kpis" style="margin-top:14px"><div class="kpi"><b class="num">${c.done}</b><span>완료한 작업</span></div><div class="kpi"><b class="num">${c.rate}</b><span>평점 (${c.rv})</span></div><div class="kpi"><b>${c.resp}</b><span>평균 응답</span></div><div class="kpi"><b class="num">98%</b><span>납기 준수</span></div></div>
+      <div class="kpis" style="margin-top:14px"><div class="kpi"><b>${c.resp}</b><span>평균 응답</span></div><div class="kpi"><b>${c.years}년</b><span>편집 경력</span></div></div>
       <div class="panel" style="margin-top:14px"><h3>소개</h3><p style="color:var(--fg-2)">${esc(c.bio)}</p></div>
       <section class="sec"><div class="sec-h"><h2>${esc(c.name.split(" ")[0])}님의 서비스</h2></div><div class="card-grid">${list.map(card).join("")}</div></section>
     </div>`;
@@ -333,7 +330,7 @@
   function vApply() {
     return `<div class="wrap">
       <div class="apply-hero"><div><span class="eyebrow" style="color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px">FOR CREATORS</span><h1>Edit for Korean brands.<br>Get paid per project.</h1><p>LIKHA connects Filipino video editors and designers with Korean YouTube channels, clinics, and e-commerce brands. A Korean PM reviews every delivery, so you learn Korean-style editing fast.</p><div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn btn-accent btn-lg" href="#apply-form" data-jump="apply-form">Apply now</a><a class="btn btn-line btn-lg" href="#category-all">See services</a></div></div>
-        <div class="benefits"><div><b>Steady orders from Korea</b><span>Not one-off gigs: monthly volume from channels that post every day.</span></div><div><b>Free 2-week academy</b><span>Korean subtitle style, short-form hooks, AI editing tools.</span></div><div><b>PHP payouts via GCash or bank</b><span>Per project, on a fixed schedule. No application fees, ever.</span></div></div></div>
+        <div class="benefits"><div><b>Steady orders from Korea</b><span>Not one-off gigs: monthly volume from channels that post every day.</span></div><div><b>Korean PM feedback</b><span>A Korean PM reviews every delivery, so you learn Korean-style editing on real jobs.</span></div><div><b>PHP payouts via GCash or bank</b><span>Per project, on a fixed schedule. No application fees, ever.</span></div></div></div>
       <div class="panel" id="apply-form" style="max-width:720px;margin:24px auto 60px;scroll-margin-top:100px"><h2>Application</h2>
         <form id="applyForm" novalidate style="display:flex;flex-direction:column;gap:14px">
           <div class="two"><div class="field"><label for="ap-name">Full name</label><input type="text" id="ap-name"></div><div class="field"><label for="ap-email">Email</label><input type="email" id="ap-email"></div></div>
@@ -379,7 +376,7 @@
     return `<div class="wrap legal"><h1>${T2[0]}</h1><p class="draft">초안입니다. 게시 전에 법률 검토가 필요합니다. 시행일: <span class="ph">[시행일]</span></p>${T2[1]}</div>`;
   }
   function vFaq() {
-    const Q = [["주문하면 누가 작업하나요?", "LIKHA 아카데미를 수료한 필리핀 코어팀 크리에이터가 작업하고, 한국 PM이 납품 전에 검수합니다. 크리에이터 프로필에서 작업 이력과 평점을 볼 수 있어요."],
+    const Q = [["주문하면 누가 작업하나요?", "LIKHA 테스트를 통과한 필리핀 코어팀 크리에이터가 작업하고, 한국 PM이 납품 전에 검수합니다. 크리에이터 프로필에서 경력과 작업 분야를 볼 수 있어요."],
       ["한국어로 요청해도 되나요?", "네. 요청사항은 한국어로 적어 주세요. PM이 크리에이터에게 전달하고, 메시지도 PM이 함께 봅니다."],
       ["원본 영상은 어떻게 보내나요?", "결제 후 주문 화면의 요구사항 제출에서 업로드합니다. 대용량은 드라이브 링크로 보내 주셔도 됩니다. 원본은 LIKHA 클라우드에서만 관리됩니다."],
       ["수정은 몇 번까지 되나요?", "패키지에 적힌 횟수만큼 포함되며, 추가 수정은 옵션으로 구매할 수 있습니다."],

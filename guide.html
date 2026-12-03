@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIKHA Creator Guide</title>
+<meta name="description" content="The LIKHA Creator Guide: how working video editors deliver Korean-standard edits on the LIKHA marketplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F2A6B'/%3E%3Crect x='9' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3Crect x='9' y='20' width='14' height='5' rx='1.5' fill='%23fff'/%3E%3Ccircle cx='22' cy='9' r='3' fill='%23E8461F'/%3E%3C/svg%3E">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&display=swap">
+<style>
+/* VOICE: a working studio manual for professional editors; confident, plain, practical.
+   IDEA: the guide behaves like an edit timeline: modules are clips on a track, the playhead is your progress.
+   PICTURE: a 9:16 phone frame with Korean captions above a three-track timeline (video, captions, music).
+   COLOUR and TYPE: LIKHA navy #1F2A6B and orange #E8461F on white; Pretendard, Noto Sans KR for Korean.
+   LAYOUT: sticky side rail of modules on desktop, scrolling chip rail on phones; one column of reading. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0F1330);--bg2:light-dark(#F5F6FA,#171C40);--line:light-dark(#E3E6EF,#2A3163);
+--ink:light-dark(#111827,#ECEEF8);--ink2:light-dark(#4A5268,#B7BCD6);--navy:light-dark(#1F2A6B,#AEB8F2);
+--navyBg:#1F2A6B;--org:#E8461F;--orgInk:light-dark(#C7380F,#FF8A66);--soft:light-dark(#FDF0EC,#2B1E2A);
+--ok:light-dark(#15803D,#6EE7A0);--no:light-dark(#B91C1C,#FCA5A5);--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[lang=ko],.ko{font-family:"Pretendard Variable","Noto Sans KR",sans-serif}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.12;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+p{margin:0 0 12px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px)}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:#1F2A6B;position:relative;flex:none}
+.logo .mark::before{content:"";position:absolute;left:8px;top:7px;width:5px;height:16px;border-radius:2px;background:#fff}
+.logo .mark::after{content:"";position:absolute;left:8px;bottom:7px;width:13px;height:5px;border-radius:2px;background:#fff}
+.logo .mark i{position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#E8461F}
+.logo .word{font-weight:900;font-size:22px;letter-spacing:.06em;color:var(--ink)}
+.logo small{font-size:13px;font-weight:700;color:var(--ink2);padding-left:10px;border-left:1px solid var(--line)}
+footer .logo .word{color:#fff}
+.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--ink2)}
+.top nav a:hover{background:var(--bg2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:0;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.o{background:var(--org);color:#fff}.btn.o:hover{background:#CF3A15}
+.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.l:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+/* hero */
+.hero{background:var(--navyBg);color:#F3F4FB}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.04}.hero h1 span{color:#FF8A66}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#C9CEEB;max-width:34em;margin:18px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}.hero .btn.l{color:#fff;box-shadow:inset 0 0 0 1.5px #5964A8}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#AEB4DA;font-size:15px}.hero .meta b{color:#fff}
+.pic{position:relative;min-height:420px}.pic svg{width:100%;height:auto;display:block}
+/* home sections */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px)}.sec-h p{color:var(--ink2);max-width:36em;margin:0}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.clip{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+.clip:hover{transform:translateY(-2px);border-color:var(--navy)}
+.clip .n{font-weight:800;color:var(--orgInk);font-size:15px}.clip h3{font-size:20px;margin:6px 0 6px}.clip p{color:var(--ink2);font-size:15px;margin:0}
+.clip .t{position:absolute;right:16px;top:16px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.clip .bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--line)}.clip.done .bar{background:var(--ok)}
+.clip.done .n::after{content:" · done";color:var(--ok)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.why h3{font-size:21px;margin-bottom:8px}.why p{color:var(--ink2)}
+.why .k{font-family:"Noto Sans KR";font-weight:900;font-size:40px;color:var(--org);line-height:1;margin-bottom:12px}
+.join{background:var(--soft)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.join h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.who{background:var(--bg2)}.who .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
+.who h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);color:var(--navy);line-height:1.1}.stat span{font-size:14px;color:var(--ink2)}
+/* guide layout */
+.guide{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding:32px max(4vw,16px) 64px}
+.rail{position:sticky;top:84px;align-self:start}
+.rail .lbl{font-size:14px;font-weight:700;color:var(--ink2);margin:0 0 10px 12px}
+.rail ol{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);position:relative}
+.rail li a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:9px 12px;font-weight:600;font-size:15px;color:var(--ink2);margin-left:-3px;border-left:3px solid transparent}
+.rail li a:hover{color:var(--ink)}
+.rail li a.on{color:var(--ink);border-left-color:var(--org);background:var(--bg2)}
+.rail li a i{font-style:normal;font-size:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);flex:none}
+.rail li a.done i{background:var(--ok);color:#fff;border-color:transparent}
+.rail .prog{margin:18px 12px 0;font-size:14px;color:var(--ink2)}.rail .meter{height:8px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.rail .meter b{display:block;height:100%;background:var(--org);transition:width .3s}
+.chips{display:none}
+article{max-width:780px}
+.mh .n{font-weight:800;color:var(--orgInk)}.mh h1{font-size:clamp(32px,4vw,46px);margin:6px 0 14px}.mh .lead{font-size:19px;color:var(--ink2)}
+.mh .t{font-size:14px;color:var(--ink2)}
+.video{margin:26px 0 8px;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--navyBg);color:#DDE1F5;display:grid;place-items:center;text-align:center;position:relative}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0B0F27}
+.video .ph{padding:20px}.video .ph b{display:block;font-size:20px;color:#fff;margin:10px 0 4px}
+.video .play{width:64px;height:64px;border-radius:50%;background:var(--org);display:inline-grid;place-items:center}
+.outline{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:16px 0 8px}
+.outline summary{cursor:pointer;font-weight:700;min-height:28px}
+.outline ol{margin:10px 0 0;padding-left:22px;color:var(--ink2)}.outline li{margin:4px 0}
+article section{margin-top:40px}
+article h2{font-size:26px;margin-bottom:14px}
+article h4{font-size:18px;margin-bottom:6px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card p{margin:0;color:var(--ink2)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{font-size:15px;color:var(--ink2);border-left:3px solid var(--org);padding:2px 0 2px 12px;margin-top:12px}
+.callout{background:var(--soft);border-radius:var(--r);padding:18px 20px;font-size:18px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:0 0 18px;position:relative}
+.flow li::before{counter-increment:f;content:counter(f);width:36px;height:36px;border-radius:50%;background:var(--navyBg);color:#fff;font-weight:800;display:grid;place-items:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.flow b{display:block;font-size:17px}.flow span{color:var(--ink2)}
+.steps{margin:0;padding-left:24px}.steps li{margin:8px 0;padding-left:4px}
+.nums{padding-left:22px}.nums li{margin:8px 0}
+.ticks{list-style:none;padding:0;margin:0}.ticks li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+.ticks li::before{position:absolute;left:2px;top:7px;font-weight:800;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:14px}
+.ticks.yes li::before{content:"✓";color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.ticks.no li::before{content:"✕";color:var(--no);background:color-mix(in srgb,var(--no) 14%,transparent)}
+.pills{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}.pills li{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.code{font-family:ui-monospace,Menlo,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:16px;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--bg2);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--ink2);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+.scroll{overflow-x:auto}
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 12px}
+.brief div{padding:12px 16px;border-bottom:1px solid var(--line)}.brief div:nth-child(odd){border-right:1px solid var(--line)}
+.brief dt{font-size:13px;font-weight:700;color:var(--orgInk)}.brief dd{margin:2px 0 0;font-weight:600}
+.practice{background:var(--soft);border-radius:var(--r);padding:20px 22px}.practice h2{font-size:22px}.practice p{margin:0}
+.links{list-style:none;padding:0;margin:0}.links li{border-bottom:1px solid var(--line)}.links a{display:block;padding:12px 0;font-weight:700;color:var(--navy)}.links a::after{content:" ↗";color:var(--org)}
+/* QC */
+.qcbar{position:sticky;top:72px;z-index:5;background:var(--bg);padding:12px 0;margin-top:20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.qcbar .meter{flex:1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}.qcbar .meter b{display:block;height:100%;background:var(--ok);transition:width .25s}
+.qcbar .num{font-weight:800;white-space:nowrap}
+.qcg h3{font-size:18px;margin:26px 0 8px}
+.chk{display:flex;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;min-height:52px;background:var(--bg)}
+.chk input{width:24px;height:24px;accent-color:var(--ok);flex:none}
+.chk:has(input:checked){background:color-mix(in srgb,var(--ok) 9%,var(--bg));border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.chk:has(input:checked) span{color:var(--ink2);text-decoration:line-through}
+.done-msg{display:none;margin-top:16px}.done-msg.show{display:block}
+/* templates */
+.tpl{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.tpl .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.tpl h3{font-size:18px}.tpl p{margin:0;color:var(--ink2);white-space:pre-wrap}
+.copy{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;cursor:pointer;flex:none}
+.copy.ok{background:var(--ok);color:#fff;box-shadow:none}
+/* bottom of module */
+.mf{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.mark[aria-pressed=true]{background:var(--ok);color:#fff}
+.pn{display:flex;gap:10px;flex-wrap:wrap}
+details.fq{border-bottom:1px solid var(--line);padding:6px 0}
+details.fq summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.fq summary::after{content:"+";color:var(--org);font-size:22px;line-height:1}
+details.fq[open] summary::after{content:"−"}
+details.fq p{color:var(--ink2)}
+footer{background:var(--navyBg);color:#C9CEEB;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff}footer a{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:no-preference){.ph-dot{animation:play 6s linear infinite}@keyframes play{from{transform:translateX(0)}to{transform:translateX(var(--run))}}}
+@media(max-width:960px){
+ .hero .wrap,.join .wrap,.who .wrap{grid-template-columns:minmax(0,1fr)}
+ .pic{min-height:0;max-width:560px}
+ .track{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .why{grid-template-columns:minmax(0,1fr)}
+ .guide{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+ .rail{display:none}
+ .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:0 calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);position:sticky;top:64px;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+ .chips a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);white-space:nowrap}
+ .chips a.on{background:var(--navyBg);color:#fff;border-color:transparent}
+ .chips a.done:not(.on){border-color:var(--ok)}
+ .top nav a.hide-m{display:none}
+}
+@media(max-width:600px){
+ .track,.duo,.grid,.stats,.brief{grid-template-columns:minmax(0,1fr)}
+ .brief div:nth-child(odd){border-right:0}
+ .top .logo small{display:none}
+ .qcbar{top:118px}
+ table{font-size:14px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--ink2);font-weight:600}
+ .stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="logo" href="#home" aria-label="LIKHA Creator Guide home"><span class="mark"><i></i></span><span class="word">LIKHA</span><small>Creator Guide</small></a>
+ <nav aria-label="Main"><a href="#start" class="hide-m">Guide</a><a href="#qc" class="hide-m">QC checklist</a><a href="creator.html#dash" class="hide-m">Creator Center</a><a href="#faq">FAQ</a><a class="btn o" href="index.html#apply" style="min-height:40px;padding:0 16px;color:#fff">Apply</a></nav>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer class="band"><div class="wrap">
+ <div><a class="logo" href="#home"><span class="mark" style="background:#fff"><i></i></span><span class="word">LIKHA</span><small style="color:#AEB4DA;border-color:#3B4590">Creator Guide</small></a><p style="margin:8px 0 0">Korean clients. Filipino editors. One standard.</p></div>
+ <div>Questions about joining: <a href="mailto:kdoh5501@gmail.com">kdoh5501@gmail.com</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/guide-content.js"></script>
+<script>
+{
+const G=window.GUIDE, M=G.modules, app=document.getElementById('app');
+const store={get(k,d){try{const v=localStorage.getItem('likha-guide:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('likha-guide:'+k,JSON.stringify(v))}catch(e){}}};
+let done=store.get('done',{}), qc=store.get('qc',{});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1600)};
+const total=M.reduce((a,m)=>a+m.mins,0);
+
+const heroPic=`<svg viewBox="0 0 560 470" role="img" aria-label="A 9:16 phone frame showing a Korean short with captions, above an edit timeline with video, caption and music tracks">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B58F"/><stop offset="1" stop-color="#E8461F"/></linearGradient>
+<linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2A22"/><stop offset="1" stop-color="#1E1714"/></linearGradient></defs>
+<rect x="150" y="6" width="190" height="338" rx="26" fill="#0B0F27" stroke="#3B4590" stroke-width="2"/>
+<clipPath id="scr"><rect x="160" y="16" width="170" height="318" rx="18"/></clipPath>
+<g clip-path="url(#scr)"><rect x="160" y="16" width="170" height="318" fill="url(#sky)"/>
+<rect x="160" y="210" width="170" height="124" fill="url(#tbl)"/>
+<ellipse cx="245" cy="232" rx="62" ry="16" fill="#F3EDE4"/><ellipse cx="245" cy="228" rx="50" ry="12" fill="#fff"/>
+<path d="M205 226c8-26 70-30 82-2" fill="#8A4B23"/><path d="M212 224c10-18 56-20 68-1" fill="#B36A33"/>
+<path d="M218 214c6-9 20-12 30-6" stroke="#5A2E14" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="170" y="30" width="150" height="40" rx="8" fill="#111" opacity=".85"/>
+<text x="245" y="56" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="16" fill="#fff">이거 바나나 아니에요?</text>
+<rect x="176" y="262" width="138" height="30" rx="6" fill="#fff"/>
+<text x="245" y="283" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="14" fill="#111">한 입 먹어볼게요</text>
+<circle cx="301" cy="108" r="15" fill="#fff" opacity=".9"/><text x="301" y="113" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="12" fill="#E8461F">쫀득</text></g>
+<g font-family="Pretendard Variable, Pretendard, sans-serif" font-size="12" font-weight="700" fill="#AEB4DA">
+<text x="8" y="385">VIDEO</text><text x="8" y="417">CAPTIONS</text><text x="8" y="449">MUSIC</text></g>
+<g><rect x="80" y="372" width="64" height="20" rx="5" fill="#5964A8"/><rect x="148" y="372" width="40" height="20" rx="5" fill="#7480C6"/><rect x="192" y="372" width="96" height="20" rx="5" fill="#5964A8"/><rect x="292" y="372" width="52" height="20" rx="5" fill="#7480C6"/><rect x="348" y="372" width="80" height="20" rx="5" fill="#5964A8"/><rect x="432" y="372" width="120" height="20" rx="5" fill="#7480C6"/>
+<g fill="#E8461F"><rect x="80" y="404" width="44" height="20" rx="5"/><rect x="128" y="404" width="60" height="20" rx="5"/><rect x="196" y="404" width="38" height="20" rx="5"/><rect x="238" y="404" width="70" height="20" rx="5"/><rect x="314" y="404" width="50" height="20" rx="5"/><rect x="370" y="404" width="64" height="20" rx="5"/><rect x="440" y="404" width="44" height="20" rx="5"/><rect x="490" y="404" width="62" height="20" rx="5"/></g>
+<path d="M80 446 q10-12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t12 0" stroke="#3FB68B" stroke-width="3" fill="none"/></g>
+<g class="ph-dot" style="--run:470px"><rect x="79" y="360" width="3" height="100" fill="#fff"/><path d="M73 356h15l-7.5 9z" fill="#fff"/></g>
+</svg>`;
+
+function rail(cur){
+ const n=M.filter(m=>done[m.id]).length;
+ return `<aside class="rail" aria-label="Guide modules"><p class="lbl">The guide · ${total} min</p><ol>${M.map(m=>`<li><a href="#${m.id}" class="${m.id===cur?'on':''} ${done[m.id]?'done':''}" ${m.id===cur?'aria-current="page"':''}><i>${done[m.id]?'✓':m.num}</i>${esc(m.nav)}</a></li>`).join('')}<li><a href="#faq" class="${cur==='faq'?'on':''}"><i>?</i>FAQ</a></li></ol>
+ <div class="prog">${n} of ${M.length} modules done<div class="meter"><b style="width:${n/M.length*100}%"></b></div></div></aside>`;
+}
+function chips(cur){return `<nav class="chips" aria-label="Guide modules">${M.map(m=>`<a href="#${m.id}" class="${m.id===cur?'on':''} ${done[m.id]?'done':''}">${m.num}. ${esc(m.nav)}</a>`).join('')}<a href="#faq" class="${cur==='faq'?'on':''}">FAQ</a></nav>`}
+
+function home(){
+ return `<section class="hero band"><div class="wrap">
+  <div><h1>Edit for Korea.<br><span>Get approved the first time.</span></h1>
+  <p class="lead">The LIKHA Creator Guide is for working video editors. Learn the Korean short-form standard, the subtitle workflow and the delivery rules our clients expect, then take the paid test and start receiving orders.</p>
+  <div class="cta"><a class="btn o" href="#start">Start the guide</a><a class="btn l" href="#levels">How to join</a></div>
+  <div class="meta"><span><b>${M.length}</b> modules</span><span><b>${total}</b> minutes</span><span><b>English</b> only</span><span><b>Free</b> for LIKHA editors</span></div></div>
+  <div class="pic">${heroPic}</div></div></section>
+ <section class="band"><div class="wrap">
+  <div class="sec-h"><h2>The guide, clip by clip</h2><p>Go in order the first time. After that, come back to any module when an order needs it.</p></div>
+  <ol class="track">${M.map(m=>`<li><a class="clip ${done[m.id]?'done':''}" href="#${m.id}"><span class="n">Module ${m.num}</span><span class="t">${m.mins} min</span><h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p><span class="bar"></span></a></li>`).join('')}</ol>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap why">
+  <div><div class="k">자막</div><h3>Korean captions, done right</h3><p>You don’t need to read Korean. You need a workflow that never lets a typo through. Module 3 gives you one.</p></div>
+  <div><div class="k">1초</div><h3>The hook comes first</h3><p>Korean viewers decide in about a second. Learn the rhythm, the top title and the tight cuts clients ask for.</p></div>
+  <div><div class="k">v1</div><h3>Approved at version one</h3><p>Use the QC checklist and the delivery rules on every file. Fewer revision rounds, better reviews, more orders.</p></div>
+ </div></section>
+ <section class="who band"><div class="wrap">
+  <div><h2>Written by a Korean producer, for working editors</h2><p style="color:var(--ink2)">This guide comes from years of producing Korean YouTube channels, brand films and short-form campaigns: mukbang, professional channels for tax accountants, lawyers and clinics, corporate promos, festival aftermovies and character-led brand ads. The rules here are the ones Korean clients actually check.</p></div>
+  <div class="stats"><div class="stat"><b>700M+</b><span>YouTube views</span></div><div class="stat"><b>200+</b><span>projects</span></div><div class="stat"><b>50+</b><span>clients</span></div></div>
+ </div></section>
+ <section class="join band"><div class="wrap">
+  <div><h2>How to join LIKHA</h2><p style="color:var(--ink2)">We review your portfolio first. If it fits, you get a paid test with a real brand. Pass it and you receive your level and your Creator Center access.</p><a class="btn o" href="#levels" style="margin-top:8px">See the test and levels</a></div>
+  <ol class="flow">${M.find(m=>m.id==='levels').sections[0].flow.map(([a,b])=>`<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol>
+ </div></section>`;
+}
+
+function table(t){return `<div class="scroll"><table class="stack"><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(t.head[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function section(s){
+ let h=`<section><h2>${esc(s.h)}</h2>`;
+ if(s.flow)h+=`<ol class="flow">${s.flow.map(([a,b])=>`<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol>`;
+ if(s.grid)h+=`<div class="grid">${s.grid.map(([a,b])=>`<div class="card"><h4>${esc(a)}</h4><p>${esc(b)}</p></div>`).join('')}</div>`;
+ if(s.steps)h+=`<ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+ if(s.table)h+=table(s.table);
+ if(s.brief)h+=`<dl class="brief">${s.brief.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+ if(s.html)h+=s.html;
+ return h+'</section>';
+}
+function video(m){
+ if(m.youtube)return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.youtube)}" title="${esc(m.title)} lesson video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+ const src=(G.lessonBase||'')+m.id;
+ return `<div class="video"><video controls playsinline preload="metadata" poster="${src}.jpg" aria-label="${esc(m.title)} lesson video"><source src="${src}.mp4" type="video/mp4"></video></div>`;
+}
+function qcBlock(m){
+ const items=m.qc.flatMap(([g,l])=>l.map(x=>g+'|'+x));
+ return `<div class="qcbar"><div class="meter" aria-hidden="true"><b id="qcm"></b></div><span class="num" id="qcn"></span><button class="btn l" id="qcr" style="min-height:40px">Reset</button></div>
+ <div class="qcg">${m.qc.map(([g,l])=>`<h3>${esc(g)}</h3>${l.map(x=>{const k=g+'|'+x;return `<label class="chk"><input type="checkbox" data-k="${esc(k)}" ${qc[k]?'checked':''}><span>${esc(x)}</span></label>`}).join('')}`).join('')}</div>
+ <div class="callout done-msg" id="qcd"><b>All clear.</b> Name the file, upload it, and send your delivery note. <a href="#messages">Open the message templates</a>.</div>`;
+}
+function tplBlock(m){return `<section>${m.templates.map(([h,t],i)=>`<div class="tpl"><div class="hd"><h3>${esc(h)}</h3><button class="copy" data-i="${i}">Copy</button></div><p>${esc(t)}</p></div>`).join('')}</section>`}
+
+function mod(m){
+ const i=M.indexOf(m),p=M[i-1],n=M[i+1];
+ return `<div class="guide">${rail(m.id)}<article>${chips(m.id)}
+ <header class="mh"><span class="n">Module ${m.num} of ${M.length}</span> <span class="t">· ${m.mins} min</span><h1>${esc(m.title)}</h1><p class="lead">${esc(m.lead)}</p></header>
+ ${video(m)}
+ <details class="outline"><summary>In this lesson</summary><ol>${m.script.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
+ ${m.qc?qcBlock(m):''}${m.templates?tplBlock(m):''}
+ ${m.sections.map(section).join('')}
+ ${m.practice?`<section class="practice"><h2>Practice on a real file</h2><p>${esc(m.practice)}</p></section>`:''}
+ ${m.links&&m.links.length?`<section><h2>Useful links</h2><ul class="links">${m.links.map(([t,u])=>`<li><a href="${esc(u)}" ${/^https?:/.test(u)?'target="_blank" rel="noopener"':''}>${esc(t)}</a></li>`).join('')}</ul></section>`:''}
+ <div class="mf"><button class="btn l mark" id="mark" aria-pressed="${!!done[m.id]}">${done[m.id]?'✓ Completed':'Mark as complete'}</button>
+ <div class="pn">${p?`<a class="btn l" href="#${p.id}">← ${esc(p.nav)}</a>`:''}${n?`<a class="btn o" href="#${n.id}">Next: ${esc(n.nav)} →</a>`:`<a class="btn o" href="#faq">FAQ →</a>`}</div></div>
+ </article></div>`;
+}
+function faq(){
+ return `<div class="guide">${rail('faq')}<article>${chips('faq')}<header class="mh"><span class="n">Help</span><h1>Frequently asked questions</h1><p class="lead">Can’t find your answer? Ask your PM in the order chat, or email <a href="mailto:${G.contact}">${G.contact}</a> about joining.</p></header>
+ <section>${G.faq.map(([q,a])=>`<details class="fq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section></article></div>`;
+}
+
+function updQC(){
+ const boxes=[...app.querySelectorAll('.chk input')];if(!boxes.length)return;
+ const c=boxes.filter(b=>b.checked).length;
+ document.getElementById('qcm').style.width=(c/boxes.length*100)+'%';
+ document.getElementById('qcn').textContent=`${c} / ${boxes.length}`;
+ document.getElementById('qcd').classList.toggle('show',c===boxes.length);
+}
+function render(){
+ const id=(location.hash||'#home').slice(1);
+ const m=M.find(x=>x.id===id);
+ app.innerHTML=m?mod(m):id==='faq'?faq():home();
+ document.title=m?`${m.nav} · LIKHA Creator Guide`:id==='faq'?'FAQ · LIKHA Creator Guide':'LIKHA Creator Guide';
+ window.scrollTo(0,0);
+ const on=app.querySelector('.chips a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+ if(m&&m.qc)updQC();
+}
+app.addEventListener('click',e=>{
+ const mk=e.target.closest('#mark');
+ if(mk){const id=(location.hash||'').slice(1);done[id]=!done[id];if(!done[id])delete done[id];store.set('done',done);const y=scrollY;render();scrollTo(0,y);toast(done[id]?'Module completed':'Marked as not done');return}
+ const cp=e.target.closest('.copy');
+ if(cp){const m=M.find(x=>x.templates);const t=m.templates[+cp.dataset.i][1];
+  const ok=()=>{cp.textContent='Copied';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy';cp.classList.remove('ok')},1500)};
+  try{navigator.clipboard.writeText(t).then(ok,()=>toast('Copy blocked: select the text instead'))}catch(err){toast('Copy blocked: select the text instead')}
+  return}
+ if(e.target.closest('#qcr')){qc={};store.set('qc',qc);app.querySelectorAll('.chk input').forEach(b=>b.checked=false);updQC();toast('Checklist reset')}
+});
+app.addEventListener('change',e=>{const b=e.target.closest('.chk input');if(!b)return;if(b.checked)qc[b.dataset.k]=1;else delete qc[b.dataset.k];store.set('qc',qc);updQC()});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
