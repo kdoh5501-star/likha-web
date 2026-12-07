@@ -588,8 +588,8 @@ html.promo-open{overflow:hidden}
 
 /* ---------- mobile polish (2026-12) ---------- */
 @media (max-width:900px){
-  /* hero: copy on top, art band below — no art behind text */
-  .hero .slide[data-mbg]{background-image:var(--mbg)!important;background-color:#141B4D;background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;min-height:0;padding-bottom:calc(57.7vw - 4px)}
+  /* hero: same compact height for every slide; event slide gets a small 0% badge bottom-right */
+  .hero .slide[data-mbg]{background:var(--mbg) right 10px bottom 8px/118px 118px no-repeat,radial-gradient(ellipse at 85% 85%,#3B2A7A 0%,#1F2A6B 45%,#141B4D 100%)!important;min-height:0}
   .hero .slide[data-mbg]::before{background:none}
   .hero h1{font-size:clamp(24px,6.6vw,30px);line-height:1.22}
   .hero p{font-size:14.5px;line-height:1.55}
@@ -625,4 +625,4 @@ html.promo-open{overflow:hidden}
   .sec{margin-top:36px}
 }
 .scard .thumb .badge{left:auto;right:10px}
-@media (max-width:900px){.hero .slide{min-height:calc(57.7vw + 250px)}.hero .slide:not([data-mbg]){align-content:center}}
+@media (max-width:900px){.hero .slide{min-height:320px;align-content:center}.hero .slide .copy p{max-width:none}}
