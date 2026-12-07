@@ -66,14 +66,14 @@
     const sec = (h, p, more, list) => list.length ? `<section class="sec"><div class="sec-h"><div><h2>${h}</h2><p>${p}</p></div><a href="${more}">더 보기 →</a></div><div class="card-grid">${list.map(card).join("")}</div></section>` : "";
     const soon = `<section class="sec"><div class="soon"><div><span class="eyebrow">COMING SOON</span><h2>첫 서비스를 준비하고 있어요</h2><p>테스트를 통과한 크리에이터의 서비스가 PM 검수를 거쳐 순서대로 공개됩니다. 지금 바로 맡기고 싶다면 맞춤 견적으로 요청해 주세요. 담당 PM이 가격과 일정을 제안드립니다.</p></div><div class="soon-acts"><a class="btn btn-accent btn-lg" href="#request">맞춤 견적 요청</a><a class="btn btn-line btn-lg" href="#apply">크리에이터로 등록하기</a></div></div></section>`;
     const slides = [
-      { cls: "", eye: "CREATOR 모집 · LAUNCH EVENT", h: "크리에이터를 모집합니다<br>런칭 2개월 수수료 0%", p: "Now hiring Filipino video editors & designers. 0% platform fee for the first 2 months after launch.", btn: ["이벤트 자세히 보기", "#notice-creator-zero-fee"], art: 1 },
+      { cls: "", eye: "CREATOR 모집 · LAUNCH EVENT", h: "크리에이터를 모집합니다<br>런칭 2개월 수수료 0%", p: "Now hiring Filipino video editors & designers. 0% platform fee for 2 months after launch.", btn: ["이벤트 자세히 보기", "#notice-creator-zero-fee"], art: 1 },
       { cls: "", eye: "LIKHA 영상 편집 마켓", h: "한국 PM이 검수하는<br>영상 편집, 더 저렴하게", p: "필리핀 코어 크리에이터가 편집하고 한국 PM이 납품 전에 한 번 더 확인합니다. 숏폼부터 롱폼, 썸네일까지 한 곳에서.", btn: ["서비스 둘러보기", "#category-shorts"], art: 1 },
       { cls: "t2", eye: "한국 PM 전수 검수", h: "모든 납품물은<br>한국 PM이 먼저 확인합니다", p: "자막 오탈자, 음량, 비율, 요청 반영 여부를 체크리스트로 확인한 뒤 전달합니다.", btn: ["진행 방식 보기", "#faq"], art: 2 },
       { cls: "t3", eye: "맞춤 견적", h: "원하는 작업을 올리면<br>크리에이터가 제안합니다", p: "월 물량, 납기, 레퍼런스만 적어 주세요. 보통 2시간 안에 가격과 일정 제안이 도착합니다.", btn: ["맞춤 견적 요청", "#request"], art: 3 }
     ];
     return `<div class="wrap">
       <section class="hero" id="hero" aria-roledescription="carousel">
-        ${slides.map((s, i) => `<div class="slide ${i === 0 ? "on" : ""}" data-cls="${s.cls}" style="${(window.LIKHA_IMG||{}).hero&&window.LIKHA_IMG.hero[i]?`background-image:url(${window.LIKHA_IMG.hero[i]})`:""}"><div class="copy"><span class="eyebrow">${s.eye}</span><h1>${s.h}</h1><p>${s.p}</p><a class="btn btn-lg" style="background:#fff;color:#111827" href="${s.btn[1]}">${s.btn[0]}</a></div>${(window.LIKHA_IMG||{}).hero&&window.LIKHA_IMG.hero[i]?"":`<div class="art">${T.heroArt(s.art)}</div>`}</div>`).join("")}
+        ${slides.map((s, i) => `<div class="slide ${i === 0 ? "on" : ""}" data-cls="${s.cls}" style="${(window.LIKHA_IMG||{}).hero&&window.LIKHA_IMG.hero[i]?`background-image:url(${window.LIKHA_IMG.hero[i]})`:""}${((window.LIKHA_IMG||{}).heroM||[])[i]?`;--mbg:url(${window.LIKHA_IMG.heroM[i]})`:""}"${((window.LIKHA_IMG||{}).heroM||[])[i]?" data-mbg":""}><div class="copy"><span class="eyebrow">${s.eye}</span><h1>${s.h}</h1><p>${s.p}</p><a class="btn btn-lg" style="background:#fff;color:#111827" href="${s.btn[1]}">${s.btn[0]}</a></div>${(window.LIKHA_IMG||{}).hero&&window.LIKHA_IMG.hero[i]?"":`<div class="art">${T.heroArt(s.art)}</div>`}</div>`).join("")}
         <div class="dots">${slides.map((_, i) => `<button type="button" data-dot="${i}" class="${i === 0 ? "on" : ""}" aria-label="${i + 1}번 배너"></button>`).join("")}</div>
       </section>
       <nav class="quick" aria-label="카테고리">${CATS.map(c => `<a href="#category-${c.id}"><span class="ic">${icon(c.ic, 24)}</span><b>${c.name}</b></a>`).join("")}</nav>
