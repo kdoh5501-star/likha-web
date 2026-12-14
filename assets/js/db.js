@@ -4,7 +4,7 @@
    화면 코드는 DB.live 로 분기하고, 이 파일의 API 만 호출한다. */
 (function () {
   const C = window.LIKHA_CONFIG || {}, live = !!window.LIKHA_LIVE;
-  let sb = null, _profile = null, listeners = [];
+  let sb = null, _profile = null, listeners = [], providers = null;
 
   function loadSdk() {
     return new Promise((ok, no) => {
@@ -18,6 +18,8 @@
     if (!live) return;
     await loadSdk();
     sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    /* Supabase에서 실제로 켜진 로그인 수단만 버튼으로 노출 (꺼진 카카오 버튼 → JSON 에러 화면 방지) */
+    providers = fetch(C.SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: C.SUPABASE_ANON_KEY } }).then((r) => r.json()).then((j) => (window.DB.providers = j.external || {})).catch(() => (window.DB.providers = {}));
     /* 주의: onAuthStateChange 콜백 안에서 supabase 쿼리를 await 하면 SDK 락 때문에 멈춘다 → setTimeout 으로 콜백 밖에서 처리 */
     let lastEv = null;
     sb.auth.onAuthStateChange((ev, session) => {
@@ -45,7 +47,8 @@
     },
     async signInEmail(email, redirectTo) {
       if (!live) throw new Error("demo");
-      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo || location.href } }); if (error) throw error;
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo || location.href } });
+      if (error) { const m = (error.message || "").toLowerCase(); throw new Error(/rate limit|security purposes/.test(m) ? "잠시 후 다시 시도해 주세요. (메일 발송 횟수 제한)" : /not authorized|invalid/.test(m) ? "이 이메일로는 지금 로그인 메일을 보낼 수 없어요. Google 로그인을 이용해 주세요." : error.message); }
     },
     async signOut() { if (live) await sb.auth.signOut(); _profile = null; listeners.forEach((f) => f(null, "SIGNED_OUT")); },
     async updateProfile(patch) {
