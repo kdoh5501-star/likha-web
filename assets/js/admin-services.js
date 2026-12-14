@@ -61,6 +61,8 @@
         <div class="fld"><label>포함 사항 (쉼표로 구분)</label><input name="pinc${i}" value="${esc((p.inc || []).join(", "))}" placeholder="컷편집, 기본 자막, BGM"></div></div>`; }).join("")}</div>
       <h3 style="margin-top:8px">추가 옵션 (선택)</h3>
       ${[0, 1, 2].map((i) => { const o = op[i] || {}; return `<div class="two" style="grid-template-columns:2fr 1fr 2fr"><input name="on${i}" value="${esc(o.n || "")}" placeholder="${["빠른 납품 (24시간)", "수정 1회 추가", "프로젝트 원본 파일"][i]}"><input name="op${i}" type="number" min="0" step="1000" value="${esc(o.price || "")}" placeholder="가격(원)"><input name="od${i}" value="${esc(o.desc || "")}" placeholder="설명"></div>`; }).join("")}
+      <h3 style="margin-top:14px">자주 묻는 질문 (선택)</h3>
+      ${[0, 1, 2].map((i) => { const f = (base.faq || [])[i] || {}; return `<div class="fld"><input name="fq${i}" value="${esc(f.q || "")}" placeholder="${["질문 예: 촬영본은 어떤 형식으로 보내나요?", "질문 예: 자막 스타일을 지정할 수 있나요?", "질문 예: 급하게 받을 수 있나요?"][i]}" style="margin-bottom:6px"><textarea name="fa${i}" rows="2" placeholder="답변">${esc(f.a || "")}</textarea></div>`; }).join("")}
       <h3 style="margin-top:14px">크리에이터 표시 정보</h3>
       <div class="two"><div class="fld"><label>이름</label><input name="cname" value="${esc(cc.name || (sub && sub.creator && sub.creator.name) || "")}"></div><div class="fld"><label>분야</label><input name="crole" value="${esc(cc.role || (D.cat(base.cat) || {}).name || "")}" placeholder="예: 숏폼 편집"></div></div>
       <div class="two"><div class="fld"><label>경력 (년)</label><input name="cyears" type="number" min="0" value="${esc(cc.years || "")}"></div><div class="fld"><label>툴 (쉼표)</label><input name="ctools" value="${esc((cc.tools || (sub && sub.creator && sub.creator.tools) || []).join(", "))}"></div></div>
@@ -108,8 +110,9 @@
     const thumb = f.thumb_url_manual.value.trim() || ($("input[name=thumb]:checked", f) || {}).value || null;
     const gallery = $$("input[name=gal]:checked", f).map((x) => x.value).filter((u) => u !== thumb);
     if (f.thumb_url_manual.value.trim() && !gallery.includes(thumb)) { /* manual thumb stays as cover only */ }
+    const faq = [0, 1, 2].map((i) => ({ q: f["fq" + i].value.trim(), a: f["fa" + i].value.trim() })).filter((x) => x.q && x.a);
     const cat = f.cat.value;
-    return { cat, title: f.elements.title.value.trim(), description: f.description.value.trim(), hook: f.hook.value.trim() || null, thumb_url: thumb, gallery, packages, options, creator_task: CAT2TASK[cat] || "short",
+    return { cat, title: f.elements.title.value.trim(), description: f.description.value.trim(), hook: f.hook.value.trim() || null, thumb_url: thumb, gallery, packages, options, faq, creator_task: CAT2TASK[cat] || "short",
       creator_card: { name: f.cname.value.trim() || "LIKHA 크리에이터", role: f.crole.value.trim(), years: +f.cyears.value || 0, tools: f.ctools.value.split(",").map((x) => x.trim()).filter(Boolean), bio: f.cbio.value.trim() } };
   }
 
@@ -133,7 +136,7 @@
         if (!row.thumb_url) throw new Error("표지 이미지를 골라 주세요");
         if (f.dataset.svc) row.id = +f.dataset.svc; else row.active = true;
         if (f.dataset.creator) row.creator_id = f.dataset.creator;
-        const saved = await DB.services.save(row);
+        let saved; try { saved = await DB.services.save(row); } catch (x) { if (!/faq/.test(x.message || "")) throw x; delete row.faq; saved = await DB.services.save(row); toast("FAQ는 DB 업데이트(migrate_006) 후 저장됩니다"); }
         if (f.dataset.sub) { const sub = subs.find((x) => String(x.id) === f.dataset.sub); if (sub && sub.status !== "approved") await DB.services.updateSub(sub.id, { status: "approved", service_id: saved.id, admin_note: null }); else if (sub && !sub.service_id) await DB.services.updateSub(sub.id, { service_id: saved.id }); }
         toast(f.dataset.svc ? "저장했습니다" : "승인하고 고객 사이트에 공개했습니다");
         await load(); busy = false; location.hash = "#services/svc-" + saved.id; return;
