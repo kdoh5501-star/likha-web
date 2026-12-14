@@ -463,12 +463,11 @@
   function closeModal() { $("#modalRoot").innerHTML = ""; }
   function loginModal(next) {
     afterLogin = next || null;
-    modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h2>로그인</h2><button class="btn btn-ghost btn-sm" data-close aria-label="닫기">${icon(I.x, 18)}</button></div><p class="muted sm">3초 만에 시작하고 주문을 이어가세요.</p>
-      ${!LIVE || (DB.providers && DB.providers.kakao) ? `<button class="btn btn-lg btn-block kakao" data-dologin="kakao">카카오로 시작하기</button>` : ""}
+    modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h2>로그인</h2><button class="btn btn-ghost btn-sm" data-close aria-label="닫기">${icon(I.x, 18)}</button></div><p class="muted sm">처음이면 자동으로 가입돼요. 3초 만에 시작하고 주문을 이어가세요.</p>
       <button class="btn btn-lg btn-block google" data-dologin="google">Google로 시작하기</button>
-      ${!LIVE || (window.LIKHA_CONFIG || {}).EMAIL_LOGIN ? `<div class="or">또는 이메일</div>
+      ${!LIVE || (window.LIKHA_CONFIG || {}).EMAIL_LOGIN ? `<div class="or">또는 이메일로 로그인·회원가입</div>
       <div class="field"><input type="email" id="lg-email" placeholder="name@company.com"></div>
-      <button class="btn btn-lg btn-block btn-dark" data-dologin="email">이메일로 계속</button>` : ""}
+      <button class="btn btn-lg btn-block btn-dark" data-dologin="email">이메일로 로그인 링크 받기</button>` : ""}
       <p class="xs muted">계속하면 <a href="#terms" style="text-decoration:underline">이용약관</a>과 <a href="#privacy" style="text-decoration:underline">개인정보 처리방침</a>에 동의하는 것입니다. ${LIVE ? "" : "데모: 어떤 버튼을 눌러도 로그인됩니다."}</p>`);
   }
   function askModal(sid) { const s = svc(sid); if (!s) return; const c = crOf(s); modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h2>${esc(c.name)}님에게 문의</h2><button class="btn btn-ghost btn-sm" data-close aria-label="닫기">${icon(I.x, 18)}</button></div><p class="muted sm">${esc(s.title)}</p><div class="field"><textarea id="ask-t" placeholder="원본 분량, 납기, 원하는 스타일을 적어 주세요"></textarea></div><button class="btn btn-accent btn-lg btn-block" id="askSend">문의 보내기</button><p class="xs muted">평균 응답 ${c.resp}</p>`); }
@@ -570,7 +569,6 @@
         const via = dl.dataset.dologin; try { sessionStorage.setItem("likha-next", JSON.stringify({ hash: location.hash, cart: st.cart })); } catch (x) { }
         try {
           if (via === "google") await DB.auth.signInGoogle(location.origin + location.pathname);
-          else if (via === "kakao") { const { error } = await DB.sb.auth.signInWithOAuth({ provider: "kakao", options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; }
           else { const em = ($("#lg-email") || {}).value || ""; if (!/@/.test(em)) { $("#lg-email").focus(); return; } await DB.auth.signInEmail(em, location.origin + location.pathname); closeModal(); toast("로그인 링크를 " + em + " 로 보냈어요. 메일을 확인해 주세요."); }
         } catch (err) { toast("로그인 실패: " + (err.message || err)); }
         return;

@@ -4,7 +4,7 @@
    화면 코드는 DB.live 로 분기하고, 이 파일의 API 만 호출한다. */
 (function () {
   const C = window.LIKHA_CONFIG || {}, live = !!window.LIKHA_LIVE;
-  let sb = null, _profile = null, listeners = [], providers = null;
+  let sb = null, _profile = null, listeners = [];
 
   function loadSdk() {
     return new Promise((ok, no) => {
@@ -18,8 +18,6 @@
     if (!live) return;
     await loadSdk();
     sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-    /* Supabase에서 실제로 켜진 로그인 수단만 버튼으로 노출 (꺼진 카카오 버튼 → JSON 에러 화면 방지) */
-    providers = fetch(C.SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: C.SUPABASE_ANON_KEY } }).then((r) => r.json()).then((j) => (window.DB.providers = j.external || {})).catch(() => (window.DB.providers = {}));
     /* 주의: onAuthStateChange 콜백 안에서 supabase 쿼리를 await 하면 SDK 락 때문에 멈춘다 → setTimeout 으로 콜백 밖에서 처리 */
     let lastEv = null;
     sb.auth.onAuthStateChange((ev, session) => {
