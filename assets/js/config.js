@@ -5,6 +5,7 @@ window.LIKHA_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_dNDha0W4PcZ9qiyW-H_98Q_Bl0JVLY_",       // 예: eyJhbGciOi...                  (anon public key — 공개용, RLS로 보호됨)
   TOSS_CLIENT_KEY: "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm",  // 결제위젯 클라이언트 키 (test_gck_ → live_gck_)
   API_BASE: "/api",            // Vercel 서버리스 함수 경로. GitHub Pages 등 정적 호스팅이면 Vercel 주소: "https://likha.vercel.app/api"
+  EMAIL_LOGIN: false,          // 이메일(매직링크) 로그인 버튼. Supabase → Auth → SMTP(커스텀 메일 발송) 설정 후 true 로
   SITE_NAME: "LIKHA"
 };
 window.LIKHA_LIVE = !!(window.LIKHA_CONFIG.SUPABASE_URL && window.LIKHA_CONFIG.SUPABASE_ANON_KEY);
