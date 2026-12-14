@@ -598,7 +598,7 @@
       const need = ["o-name", "o-phone", "o-email"].map(id => $("#" + id)); const bad = need.filter(i => !i.value.trim()); $("#o-err").hidden = !bad.length; if (bad.length) { bad[0].focus(); return; }
       const ck = st.cart, { s, total } = cartCalc(ck); const b = $("#payBtn"); b.disabled = true; $("#payLbl").textContent = "결제 진행 중…";
       let orderNo = orderIdNew();
-      if (LIVE) { try { const od = await DB.orders.create({ service_id: s.id, package_code: s.pk[ck.pi].n, options: cartCalc(ck).opts.map(o => o.n), qty: ck.qty, amount: total, coupon: ck.coupon || null }); orderNo = od.order_no; DB.auth.updateProfile({ phone: need[1].value, name: need[0].value }).catch(() => { }); } catch (err) { toast("주문 생성 실패: " + err.message); b.disabled = false; $("#payLbl").textContent = won(total) + " 결제하기"; return; } }
+      if (LIVE) { try { const od = await DB.orders.create({ service_id: s.id, package_code: s.pk[ck.pi].n, options: cartCalc(ck).opts.map(o => o.key || o.n), qty: ck.qty, amount: total, coupon: ck.coupon || null }); orderNo = od.order_no; DB.auth.updateProfile({ phone: need[1].value, name: need[0].value }).catch(() => { }); } catch (err) { toast("주문 생성 실패: " + err.message); b.disabled = false; $("#payLbl").textContent = won(total) + " 결제하기"; return; } }
       const pending = { orderId: orderNo, sid: s.id, pi: ck.pi, opts: ck.opts, qty: ck.qty, coupon: ck.coupon, amount: total, name: need[0].value, email: need[2].value, phone: need[1].value, at: Date.now() };
       try { localStorage.setItem("likha-pending", JSON.stringify(pending)); } catch (x) { }
       try {
