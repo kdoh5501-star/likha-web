@@ -27,7 +27,7 @@ window.LIKHA_DATA = (function () {
         role: cc.role || "", years: cc.years || 0, tools: cc.tools || [], bio: cc.bio || "", level: "Level " + (cc.level || 1), resp: "" });
     }
     return { id: r.id, cat: r.cat, cr: cid, title: r.title, desc: r.description || "", hook: r.hook || "", thumb: r.thumb_url || "", gallery: (r.gallery || []).filter(Boolean),
-      pal: hash(r.id) % 6, rate: 0, rv: 0, created: r.created_at,
+      pal: hash(r.id) % 6, rate: 0, rv: 0, created: r.created_at, faq: (r.faq || []).filter((f) => f && f.q && f.a),
       pk: (r.packages || []).map((p) => ({ n: p.n, price: +p.price, days: +p.days, rev: +p.rev, desc: p.desc || "", inc: p.inc || [] })).filter((p) => p.price > 0),
       opts: (r.options || []).map((o, i) => ({ id: o.id || "o" + i, n: o.n, price: +o.price, desc: o.desc || "" })) };
   }
@@ -40,6 +40,7 @@ window.LIKHA_DATA = (function () {
           const { data, error } = await sb.from("services").select("*").eq("active", true).order("created_at", { ascending: false });
           if (error) throw error;
           SV.length = 0; CR.length = 0; (data || []).map(fromRow).filter((s) => s.pk.length).forEach((s) => SV.push(s));
+          try { const r = await sb.rpc("service_rating_stats"); (r.data || []).forEach((x) => { const v = SV.find((s) => s.id === x.service_id); if (v) { v.rate = +x.avg_rating; v.rv = x.review_count; } }); } catch (e) {}
         }
       }
     } catch (e) { console.warn("services load failed", e); }
