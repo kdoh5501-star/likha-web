@@ -37,6 +37,34 @@
       <div class="tabs">${tabs.map(([k, l, n]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l}<span class="n">${n}</span></button>`).join("")}</div>${body}`;
   }
 
+  /* 영어 버전 — 고객 사이트 English 모드에서 표시. 비워 두면 한국어 원문이 나감 */
+  function enFields(base) {
+    const E = base.en || {}, EP = E.pk || [], EO = E.opts || [], EF = E.faq || [], EC = E.creator || {};
+    const filled = !!(E.title || E.description);
+    return `<details style="margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px" ${filled ? "" : "open"}>
+      <summary style="cursor:pointer;font-weight:700">English 버전 (영어 모드에서 표시 · 비우면 한국어 원문) ${filled ? '<span class="pill ok">입력됨</span>' : '<span class="pill">미입력</span>'}</summary>
+      <div class="two" style="margin-top:10px"><div class="fld"><label>Title</label><input name="en_title" maxlength="120" value="${esc(E.title || "")}" placeholder="e.g. Reels & Shorts editing with Korean-style captions"></div>
+        <div class="fld"><label>Hook (thumbnail text)</label><input name="en_hook" value="${esc(E.hook || "")}"></div></div>
+      <div class="fld"><label>Description</label><textarea name="en_description" rows="5">${esc(E.description || "")}</textarea></div>
+      ${[0, 1, 2].map((i) => `<div class="two"><div class="fld"><label>Package ${i + 1} description</label><input name="en_pd${i}" value="${esc((EP[i] || {}).desc || "")}" placeholder="e.g. 1 Short (up to 60 seconds)"></div><div class="fld"><label>Package ${i + 1} includes (comma)</label><input name="en_pinc${i}" value="${esc(((EP[i] || {}).inc || []).join(", "))}" placeholder="Cut editing, Captions, BGM"></div></div>`).join("")}
+      ${[0, 1, 2].map((i) => `<div class="two"><div class="fld"><label>Add-on ${i + 1} name</label><input name="en_on${i}" value="${esc((EO[i] || {}).n || "")}"></div><div class="fld"><label>Add-on ${i + 1} description</label><input name="en_od${i}" value="${esc((EO[i] || {}).desc || "")}"></div></div>`).join("")}
+      ${[0, 1, 2].map((i) => `<div class="fld"><input name="en_fq${i}" value="${esc((EF[i] || {}).q || "")}" placeholder="FAQ ${i + 1} question" style="margin-bottom:6px"><textarea name="en_fa${i}" rows="2" placeholder="Answer">${esc((EF[i] || {}).a || "")}</textarea></div>`).join("")}
+      <div class="two"><div class="fld"><label>Creator name</label><input name="en_cname" value="${esc(EC.name || "")}"></div><div class="fld"><label>Creator role</label><input name="en_crole" value="${esc(EC.role || "")}" placeholder="e.g. Short-form editor"></div></div>
+      <div class="fld"><label>Creator bio</label><textarea name="en_cbio" rows="3">${esc(EC.bio || "")}</textarea></div>
+    </details>`;
+  }
+  function collectEn(f) {
+    const v = (n) => (f[n] ? f[n].value.trim() : "");
+    const list = (n) => v(n).split(",").map((x) => x.trim()).filter(Boolean);
+    const en = { title: v("en_title"), hook: v("en_hook"), description: v("en_description"),
+      pk: [0, 1, 2].map((i) => ({ desc: v("en_pd" + i), inc: list("en_pinc" + i) })),
+      opts: [0, 1, 2].map((i) => ({ n: v("en_on" + i), desc: v("en_od" + i) })),
+      faq: [0, 1, 2].map((i) => ({ q: v("en_fq" + i), a: v("en_fa" + i) })).filter((x) => x.q && x.a),
+      creator: { name: v("en_cname"), role: v("en_crole"), bio: v("en_cbio") } };
+    const any = en.title || en.description || en.hook || en.faq.length || en.pk.some((p) => p.desc || p.inc.length) || en.opts.some((o) => o.n) || en.creator.name || en.creator.bio;
+    return any ? en : {};
+  }
+
   /* 공개용 서비스 폼 — base: 기존 services 행(수정) 또는 신청서에서 만든 초안 */
   function svcForm(base, sub) {
     const pk = base.packages && base.packages.length ? base.packages : [{}];
@@ -67,6 +95,7 @@
       <div class="two"><div class="fld"><label>이름</label><input name="cname" value="${esc(cc.name || (sub && sub.creator && sub.creator.name) || "")}"></div><div class="fld"><label>분야</label><input name="crole" value="${esc(cc.role || (D.cat(base.cat) || {}).name || "")}" placeholder="예: 숏폼 편집"></div></div>
       <div class="two"><div class="fld"><label>경력 (년)</label><input name="cyears" type="number" min="0" value="${esc(cc.years || "")}"></div><div class="fld"><label>툴 (쉼표)</label><input name="ctools" value="${esc((cc.tools || (sub && sub.creator && sub.creator.tools) || []).join(", "))}"></div></div>
       <div class="fld"><label>크리에이터 소개 (한국어)</label><textarea name="cbio" rows="3">${esc(cc.bio || "")}</textarea></div>
+      ${enFields(base)}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
         <button class="btn btn-accent" type="submit" name="act" value="publish">${base.id ? "저장" : "승인하고 공개"}</button>
         ${base.id ? `<button class="btn btn-line" type="button" data-svc-active="${base.id}" data-v="${base.active ? 0 : 1}">${base.active ? "공개 중지" : "다시 공개"}</button>` : ""}
@@ -113,7 +142,7 @@
     const faq = [0, 1, 2].map((i) => ({ q: f["fq" + i].value.trim(), a: f["fa" + i].value.trim() })).filter((x) => x.q && x.a);
     const cat = f.cat.value;
     return { cat, title: f.elements.title.value.trim(), description: f.description.value.trim(), hook: f.hook.value.trim() || null, thumb_url: thumb, gallery, packages, options, faq, creator_task: CAT2TASK[cat] || "short",
-      creator_card: { name: f.cname.value.trim() || "LIKHA 크리에이터", role: f.crole.value.trim(), years: +f.cyears.value || 0, tools: f.ctools.value.split(",").map((x) => x.trim()).filter(Boolean), bio: f.cbio.value.trim() } };
+      creator_card: { name: f.cname.value.trim() || "LIKHA 크리에이터", role: f.crole.value.trim(), years: +f.cyears.value || 0, tools: f.ctools.value.split(",").map((x) => x.trim()).filter(Boolean), bio: f.cbio.value.trim() }, en: collectEn(f) };
   }
 
   document.addEventListener("submit", async (e) => {
@@ -136,7 +165,7 @@
         if (!row.thumb_url) throw new Error("표지 이미지를 골라 주세요");
         if (f.dataset.svc) row.id = +f.dataset.svc; else row.active = true;
         if (f.dataset.creator) row.creator_id = f.dataset.creator;
-        let saved; try { saved = await DB.services.save(row); } catch (x) { if (!/faq/.test(x.message || "")) throw x; delete row.faq; saved = await DB.services.save(row); toast("FAQ는 DB 업데이트(migrate_006) 후 저장됩니다"); }
+        let saved; try { saved = await DB.services.save(row); } catch (x) { const m = x.message || ""; if (!/faq|\ben\b/.test(m)) throw x; if (/faq/.test(m)) delete row.faq; if (/\ben\b/.test(m)) delete row.en; saved = await DB.services.save(row); toast("일부 항목은 DB 업데이트(migrate_006/008) 후 저장됩니다"); }
         if (f.dataset.sub) { const sub = subs.find((x) => String(x.id) === f.dataset.sub); if (sub && sub.status !== "approved") await DB.services.updateSub(sub.id, { status: "approved", service_id: saved.id, admin_note: null }); else if (sub && !sub.service_id) await DB.services.updateSub(sub.id, { service_id: saved.id }); }
         toast(f.dataset.svc ? "저장했습니다" : "승인하고 고객 사이트에 공개했습니다");
         await load(); busy = false; location.hash = "#services/svc-" + saved.id; return;

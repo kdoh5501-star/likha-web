@@ -19,17 +19,23 @@ window.LIKHA_DATA = (function () {
   const CR = [], SV = [], RV = [];
   const COLORS = ["#B45309", "#1D4ED8", "#6D28D9", "#0F766E", "#BE185D", "#4D7C0F", "#9A3412", "#334155"];
   const hash = (x) => { let h = 0; for (const c of String(x)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  /* English 모드면 services.en 의 영어 문구를 쓰고, 비어 있으면 한국어 원문 */
+  const EN = (() => { try { if (/[?&]lang=en\b/.test(location.search)) return true; if (/[?&]lang=ko\b/.test(location.search)) return false; return localStorage.getItem("likha_lang") === "en"; } catch (e) { return false; } })();
+  const pick = (en, ko) => (en && String(en).trim() ? en : ko);
   function fromRow(r) {
-    const cc = r.creator_card || {}, cid = r.creator_id || ("svc" + r.id);
+    const E = (EN && r.en) || {}, EC = E.creator || {}, EP = E.pk || [], EO = E.opts || [];
+    const cc0 = r.creator_card || {}, cid = r.creator_id || ("svc" + r.id);
+    const cc = Object.assign({}, cc0, { name: pick(EC.name, cc0.name), role: pick(EC.role, cc0.role), bio: pick(EC.bio, cc0.bio) });
     if (!CR.find((c) => c.id === cid)) {
       const name = cc.name || "LIKHA 크리에이터";
       CR.push({ id: cid, name, init: name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase(), color: COLORS[hash(cid) % COLORS.length],
         role: cc.role || "", years: cc.years || 0, tools: cc.tools || [], bio: cc.bio || "", level: "Level " + (cc.level || 1), resp: "" });
     }
-    return { id: r.id, cat: r.cat, cr: cid, title: r.title, desc: r.description || "", hook: r.hook || "", thumb: r.thumb_url || "", gallery: (r.gallery || []).filter(Boolean),
-      pal: hash(r.id) % 6, rate: 0, rv: 0, created: r.created_at, faq: (r.faq || []).filter((f) => f && f.q && f.a),
-      pk: (r.packages || []).map((p) => ({ n: p.n, price: +p.price, days: +p.days, rev: +p.rev, desc: p.desc || "", inc: p.inc || [] })).filter((p) => p.price > 0),
-      opts: (r.options || []).map((o, i) => ({ id: o.id || "o" + i, n: o.n, price: +o.price, desc: o.desc || "" })) };
+    return { id: r.id, cat: r.cat, cr: cid, title: pick(E.title, r.title), desc: pick(E.description, r.description || ""), hook: pick(E.hook, r.hook || ""), thumb: r.thumb_url || "", gallery: (r.gallery || []).filter(Boolean),
+      pal: hash(r.id) % 6, rate: 0, rv: 0, created: r.created_at, faq: ((E.faq && E.faq.length ? E.faq : r.faq) || []).filter((f) => f && f.q && f.a),
+      pk: (r.packages || []).map((p, i) => ({ n: p.n, price: +p.price, days: +p.days, rev: +p.rev, desc: pick((EP[i] || {}).desc, p.desc || ""), inc: (EP[i] && EP[i].inc && EP[i].inc.length) ? EP[i].inc : (p.inc || []) })).filter((p) => p.price > 0),
+      /* key = DB 원래 옵션 이름(주문 금액 검증에 사용), n = 화면 표시용 */
+      opts: (r.options || []).map((o, i) => ({ id: o.id || "o" + i, key: o.n, n: pick((EO[i] || {}).n, o.n), price: +o.price, desc: pick((EO[i] || {}).desc, o.desc || "") })) };
   }
   let loaded = false;
   async function load() {
