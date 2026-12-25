@@ -25,8 +25,8 @@
     "크리에이터 등록": "Become a creator", "고객지원": "Support", "공지사항": "Notices", "LIKHA 소개영상": "About LIKHA (video)",
     "자주 묻는 질문": "FAQ", "이용약관": "Terms of Service", "취소·환불 규정": "Cancellation & Refund Policy", "개인정보 처리방침": "Privacy Policy",
     "주문 조회": "Track order", "고객센터": "Customer center", "평일 10:00 ~ 19:00 (주말·공휴일 휴무": "Weekdays 10:00–19:00 KST (closed weekends & holidays",
-    "[상호]": "[Company name]", "· 대표 이철우 · 사업자등록번호": "· CEO Lee Chelwoo · Business reg. no.", "· 통신판매업 신고": "· E-commerce reg.",
-    "[제0000-지역-0000호]": "[No. 0000-Region-0000]", "· 주소": "· Address", "[사업장 주소]": "[Business address]",
+    "LIKHA · 대표 강휘운": "LIKHA · CEO Kang Hwiun", "[상호]": "[Company name]",
+    "정식 런칭 전 테스트 사이트입니다. 사업자 정보와 서비스 내용은 런칭할 때 확정해 표시합니다.": "This is a pre-launch test site. Business details and services will be finalized and shown at launch.",
     "LIKHA는 이 사이트에 등록된 모든 서비스의 판매 주체이며, 주문·결제·환불에 대한 책임을 집니다. 결제는 토스페이먼츠를 통해 처리됩니다.": "LIKHA is the seller of every service listed on this site and is responsible for orders, payments and refunds. Payments are processed by Toss Payments.",
     "찜한 서비스": "Saved services", "크리에이터": "Creators",
 
